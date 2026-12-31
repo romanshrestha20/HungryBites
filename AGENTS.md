@@ -4,7 +4,7 @@
 
 These instructions establish the permanent engineering standard for HUNGRY BITES. They apply to the entire repository. More specific AGENTS.md files may refine local practices without weakening these rules. Explicit owner instructions and applicable higher-priority instructions govern any conflicts.
 
-The goal is an immersive Nepali cloud kitchen frontend for Helsinki with photography-led storytelling, smooth scrolling and lightweight WebGL image presentation, a conversion-focused customer journey and reusable engineering foundations. Do not trade accessibility, maintainability or functional accuracy for visual polish.
+The goal is a pre-launch Nepali cloud-kitchen website for Helsinki with photography-led storytelling, smooth scrolling, reusable engineering foundations and a clear waitlist journey. WebGL photo presentation is reserved for its later gate. Do not trade accessibility, maintainability or functional accuracy for visual polish.
 
 Read README.md, PLAN.md, relevant decisions and any local AGENTS.md before modifying code. Do not infer completion from a plan.
 
@@ -66,19 +66,19 @@ Start with one application. Keep module boundaries package-ready, but extract in
 - Implement justified states: default, hover, focus-visible, disabled, loading, empty and error.
 - Reuse consistently where meaning and behavior match. Do not force superficially similar components into one overly configurable abstraction.
 - Keep layout and styling responsive, with an intentional mobile composition.
-- Use realistic food photography as the primary visual medium. Prioritize actual kitchen photos; consider [Unsplash Nepali food search](https://unsplash.com/s/photos/nepali-food) and supplied concept images as prototype sources. Verify individual asset provenance, permission, license and relevance; document source URL, photographer/creator, license, retrieval date, edits and product mapping. Never label concept imagery as verified kitchen photography. Keep original assets separate from optimized derivatives. Use responsive image sizes, meaningful alt text and consistent art direction. Avoid hotlinking, scraping and unverified asset use.
-- Keep the approved visual direction: From Himalayan Fire to Nordic Nights. Avoid generic restaurant templates and stereotype-driven imagery.
+- Use realistic food photography as the primary visual medium. Treat current images as temporary editorial placeholders, never as proof of products or operations. Keep image references replaceable through feature-owned configuration. Before adding replacement images, verify rights and dish relevance and retain required records privately. Keep originals separate from derivatives, use responsive sizes and meaningful alt text, and avoid hotlinking or scraping.
+- Keep the current Modern Kathmandu 2.0 direction in PLAN.md. Avoid generic restaurant templates and stereotype-driven imagery.
 
 ### Conversion and content integrity
 
-- Prioritize ordering clarity and user trust over visual spectacle. Follow the canonical section order in PLAN.md. Keep the hero's Order Now action and secondary menu jump available without waiting for motion or WebGL.
-- Featured products, pantry and the full menu must use one canonical catalog source, shared product IDs, price formatting, variant selection and the same public cart actions. Do not copy prices or product data into a second catalog.
+- Prioritize menu clarity and user trust over visual spectacle. Follow the canonical section order in PLAN.md. Keep Join the Waitlist and Explore Menu available without waiting for motion or WebGL.
+- Featured products, pantry and the full menu must use one canonical catalog source, shared product IDs, exact price formatting and catalog variants. Do not copy prices or product data into a second catalog. In the pre-launch release, the catalog is a preview and exposes no cart actions.
 - Treat curated signature dishes as editorial selections, not verified bestsellers; label them accordingly. Do not invent dietary, allergen or halal claims. Publish only verified attributes with the correct product and variant scope.
 - Keep the how-it-works steps truthful and distinguish delivery from pickup. Do not promise fresh-to-order preparation or a delivery window without confirmed evidence.
 - Require explicit verified/approved content and provenance for kitchen photographs, sourcing, hygiene statements, packaging claims, testimonials, ratings, social imagery and promotions. Never use stock photos as proof of this kitchen or fake customer quotes/star counts. Missing content must be hidden or clearly labeled as a prototype fixture in development; no unverified trust claims in public-facing content.
 - Promotion content is display-only until a real promotion/order backend is separately approved. Do not advertise a redeemable offer, adjust prices or implement coupon redemption without approved terms and implementation scope. Never invent urgency or scarcity.
 - Use feature-owned typed content; derive visibility from validated enablement and verification status. Keep generic section, photo, product display, accordion and button primitives brand-neutral. Keep content-specific layout and choreography in the owner feature.
-- Mobile sticky ordering controls must respect safe-area insets, bottom padding, virtual keyboards and dialog stacking. Avoid covering focused content, FAQ controls or the checkout drawer. Preserve direct access to the menu and bag.
+- The mobile sticky waitlist CTA must respect safe-area insets, bottom padding and virtual keyboards. Avoid covering focused content, FAQ controls or waitlist fields. The dormant cart drawer retains its own focus and stacking rules for any future separately approved activation.
 - Keep conversion measurement privacy-conscious: document funnel event definitions and test behavior locally; do not install analytics, collect personal data or claim conversion uplift without separate authorization and real measurements.
 
 ## 5. Photography-first WebGL and motion
@@ -121,6 +121,8 @@ Document visual contracts, image provenance, texture ownership, lifecycle, budge
 - Delivery/pickup options must clearly identify which operational details remain unconfirmed.
 - Use configurable placeholders for unknown hours, addresses, availability and third-party links. Never invent business facts.
 - Future payment and order backends must calculate authoritative totals server-side. The client cannot be the security or pricing authority.
+- In the current pre-launch website, hide all cart and checkout controls while preserving the validated cart domain and versioned storage migration for future activation. The page must not mutate saved bag records.
+- The prototype waitlist may validate email syntax in the browser, but its default adapter must neither persist nor transmit the address. It must state that signup was not recorded and cannot display a success claim.
 
 ## 7. Accessibility and performance
 
@@ -158,7 +160,7 @@ Implement tests near the code they verify. Use separate root suites for applicat
 
 - Unit: money, quantities, variants, filtering, validation and storage recovery.
 - Component: controls, keyboard interaction, menu, dialogs, order bag and states.
-- Browser: hero and sticky ordering actions, signature and full-menu shared cart behavior, FAQ keyboard interaction, hidden/unverified trust sections, browsing, filtering, menu selection, variant changes, cart persistence, pickup/delivery selection, review preview, mobile and no-WebGL fallback.
+- Browser: hero and sticky waitlist actions, signature links, complete menu preview, visible Chatpate options, FAQ keyboard interaction, hidden/unverified trust sections, theme selection and persistence, no-email-transmission behavior, mobile layouts and no-WebGL fallback.
 - Architecture: dependency boundaries, cycle detection and single-source product data.
 - Accessibility: automated checks plus keyboard and meaningful manual inspection.
 - Visual: review desktop and mobile layouts, photo accuracy, crop, loading states, fallback and image transitions.

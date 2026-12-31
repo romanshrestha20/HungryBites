@@ -1,40 +1,40 @@
 # HUNGRY BITES | Development Plan
 
 **Concept:** From Himalayan Fire to Nordic Nights  
-**Status:** Photo-first P0 package ready for G0 owner review. No revised implementation milestone accepted.  
+**Status:** P1 accepted. Revised P2 pre-launch site is ready for owner review. P3 has not started.
+
 **Delivery model:** One responsive, frontend-only React and WebGL application, developed in small verified slices.  
 **Authority:** This document defines the canonical product scope, requirements, milestone acceptance criteria and approval gates. [AGENTS.md](AGENTS.md) defines permanent engineering rules. [README.md](README.md) defines onboarding and overview.
 
 ## 1. Product and release objective
 
-Deliver an original, conversion-focused promotional and ordering prototype for a Nepali cloud kitchen in Helsinki, Finland. The same application must be usable as an accessible conventional storefront when WebGL rendering is unavailable.
+Deliver an original pre-launch promotional website for a Nepali cloud kitchen in Helsinki, Finland. The same application must be usable as an accessible conventional website when WebGL rendering is unavailable.
 
-The visual narrative uses realistic food photographs, editorial composition and smooth scrolling to connect food discovery, preparation, trust, and delivery or pickup in Helsinki. The conversion journey prioritizes a clear value proposition, curated dishes, short ordering steps, genuine business evidence, a full catalog, practical information and persistent order access. Three.js, React Three Fiber and Drei stay in the stack for restrained creative image rendering. Complex 3D food and cinematic scene pipelines are deferred. The architectural objective is a reusable design system, WebGL foundation and motion system, independent of restaurant-specific content wherever genuine reuse exists.
+The visual narrative uses realistic food photographs, editorial composition and smooth scrolling to connect Kathmandu food, the menu preview and opening updates. The visitor journey prioritizes a clear value proposition, curated dishes, all thirteen menu items, practical pre-launch information and an early-access waitlist. Three.js, React Three Fiber and Drei stay in the stack for later restrained photographic rendering. Complex 3D food and cinematic scene pipelines are deferred. The architectural objective is a reusable design system, WebGL foundation and motion system, independent of restaurant-specific content wherever genuine reuse exists.
 
 ### Scope
 
 | Included in this release | Out of scope |
 |---|---|
-| One scrolling page, order bag and checkout preview | Live commercial order submission |
-| Photography-led sections, smooth scrolling and focused WebGL image enhancement | Procedural 3D food models, complex environments and elaborate effects |
-| Original or licensed food imagery and optional SVG accents | Live payment or financial transactions |
-| Complete supplied menu, curated signature dishes, variants and local cart | Accounts, customer profiles and production databases |
-| How it works, verified kitchen/packaging content, FAQ, mobile sticky order bar | Unverified commercial claims, fake testimonials or ratings |
-| Optional approved offer and review display components | Live coupon redemption, ratings integrations and external analytics |
-| Delivery and pickup preview, contact placeholders | Live availability and delivery dispatch |
-| Reusable engineering foundations | Premature workspace package extraction |
-| Responsive, accessible non-WebGL fallback | Unapproved paid assets, providers or subscriptions |
+| One scrolling pre-launch page, complete menu preview and prototype waitlist form | Active order bag, checkout and live commercial order submission |
+| Responsive photo-led sections, subtle gradients, smooth scrolling and static WebGL fallback | Procedural 3D food models, complex environments and elaborate effects |
+| Verified or clearly editorial licensed food imagery | Live email collection, payment or financial transactions |
+| Thirteen supplied menu items, exact prices, categories and Chatpate variants | Accounts, customer profiles and production databases |
+| How it works, story, FAQ and planned delivery/pickup information | Unverified commercial claims, fake testimonials or ratings |
+| Optional approved offer display | Live coupon redemption, ratings integrations and external analytics |
+| Reusable engineering foundations and retained cart domain | Premature workspace package extraction |
+| Accessible light, dark and system themes | Unapproved paid assets, providers or subscriptions |
 
-The initial release is not a commercial ordering system. No real orders, payments, reservations or customer records are created. A future backend may be integrated with EmberCloud, but that integration is not approved by this plan.
+The website is a pre-launch promotion, not an ordering service. The existing cart domain and versioned persistence migration remain in the codebase for possible future activation, while all transactional controls stay out of the active interface. The waitlist form uses an adapter contract, but its current prototype adapter saves and sends nothing. No real orders, payments, reservations or email sign-ups are created. Any live service needs separate owner approval.
 
 ### Success signals
 
 - A visitor immediately understands what the kitchen serves, where it is based and how to browse the menu.
-- Every supplied product and price is present and orderable in the local preview.
-- A first-time visitor can find the full menu, add a signature dish, resolve common questions and reach order review without unnecessary steps.
+- Every supplied product, exact price and Chatpate option appears in the menu preview.
+- A first-time visitor can browse the menu, resolve common opening questions and reach the prototype waitlist without unnecessary steps.
 - Trust sections publish only verified information. No invented operational claims, discounts, reviews, ratings or dietary labels.
 - Conversion success is assessed through local journey tests and usability review; real conversion rate or uplift is unmeasured until an authorized live service exists.
-- Photographs look appetizing and culturally relevant. Smooth scrolling and a focused WebGL enhancement improve presentation without obstructing ordering.
+- Verified photographs look appetizing and culturally relevant. Smooth scrolling improves presentation without hiding content or sending data.
 - Brand and catalog information can change without rewriting generic foundations.
 - Performance, test and accessibility results are documented against explicit targets.
 
@@ -44,31 +44,31 @@ The initial release is not a commercial ordering system. No real orders, payment
 
 | ID | Requirement | Acceptance evidence |
 |---|---|---|
-| HB-PROD-01 | Single-page promotional storefront for Helsinki delivery and pickup only | Brand, cuisine, location, menu access and service model visible |
-| HB-PROD-02 | Distinctive Himalayan warmth and Nordic restraint art direction | Reviewed hero, narrative and consistent visual system |
-| HB-PROD-03 | Essential navigation and order access independent of scroll sequence | Direct menu link and persistent accessible order bag |
+| HB-PROD-01 | Single-page pre-launch promotional website for a Helsinki Nepali cloud kitchen | Brand, cuisine, location and opening-soon status visible |
+| HB-PROD-02 | Modern Kathmandu identity with bright and dark themes and restrained gradients | Reviewed responsive hero, narrative and semantic tokens |
+| HB-PROD-03 | Essential navigation, menu preview and waitlist access independent of scroll sequence | Direct menu link and persistent accessible mobile waitlist CTA |
 | HB-PROD-04 | Unknown operational information visibly configurable or labeled as placeholder | No unverified opening hours, address, availability, ratings or social profile presented as fact |
 | HB-PROD-05 | Clearly distinguish cultural showcases from the orderable catalog | Non-catalog dishes have no invented price or Add to Bag action |
-| HB-CONV-01 | Primary Order Now and secondary See the Menu in hero; final CTA and persistent mobile ordering | Direct navigation and bag access work before WebGL loads and with reduced motion |
-| HB-CONV-02 | Four editorial signature dishes sourced by ID from the canonical catalog | Both views show same prices, availability and variants; both add via same cart rules |
-| HB-CONV-03 | Clear three-step ordering explanation for delivery or pickup | No unverified preparation or timing promises; user can navigate directly to menu |
-| HB-CONV-04 | Trust-focused kitchen story and packaging information | Verified source/approval required; stock and concept images never used as operational proof |
+| HB-CONV-01 | Primary Join the Waitlist and secondary Explore Menu in the hero; persistent mobile waitlist CTA | Both destinations work before optional motion and with reduced motion |
+| HB-CONV-02 | Four editorial signature dishes sourced by ID from the canonical catalog | Names and prices match the menu; links lead to the matching menu entry |
+| HB-CONV-03 | Clear three-step preview of choosing, preparation and delivery or collection | Unconfirmed operational details are identified; users can browse the menu |
+| HB-CONV-04 | Trust-focused brand story; omit unsupported kitchen and packaging claims | Verified source/approval required; stock and concept images never used as operational proof |
 | HB-CONV-05 | Optional launch offer, genuine reviews and rating display | Missing/unapproved content omitted; valid fixtures demonstrate approved states; no redemption, ratings sync or invented social proof |
 | HB-CONV-06 | Accessible FAQ with dietary/allergen, delivery fee/minimum, scheduling/group ordering and service questions | Keyboard-accessible disclosures; unverified answers explicitly identified or withheld |
-| HB-CONV-07 | Responsive sticky mobile CTA with live bag access | No obstruction of content, focus, drawer or viewport safe areas; desktop and mobile journey tests |
-| HB-CONV-08 | Privacy-conscious conversion readiness | Local event definitions and journey evidence only; no external analytics or conversion claims without authorization |
+| HB-CONV-07 | Responsive sticky mobile waitlist CTA | No obstruction of content, focused controls or viewport safe areas; desktop and mobile journey tests |
+| HB-CONV-08 | Privacy-conscious waitlist prototype | Native email validation only; no local persistence, network transmission, success claim or analytics |
 | HB-3D-01 | Retain Three.js, React Three Fiber and Drei; creatively render real food photographs in a focused WebGL composition | At least one working texture-based hero or menu enhancement, with HTML fallback |
 | HB-3D-02 | Reusable visual runtime for image planes and transitions | Minimal canvas lifecycle, reusable visual descriptors and no unnecessary remounts |
 | HB-3D-03 | Subtle scroll/pointer response and selected dish interaction | Smooth photographic movement; keyboard and touch alternatives for selection |
 | HB-3D-04 | Photography-first visuals and reusable SVG accents where useful, no procedural food models | Relevant photo assets, consistent crops, image mapping, documented provenance and visual review |
-| HB-3D-05 | Accessible static alternative to WebGL scenes | Forced initialization failure and reduced-motion flows preserve navigation and ordering |
+| HB-3D-05 | Accessible static alternative to WebGL scenes | Forced initialization failure and reduced-motion flows preserve navigation and menu browsing |
 | HB-3D-06 | Non-blocking, actual-readiness loading | HTML and hero image appear independently of WebGL; no forced waiting |
 | HB-MOT-01 | Coordinated GSAP, ScrollTrigger, Lenis and rendering behavior | No competing loops or broken scroll; cleanup verified |
 | HB-MOT-02 | Subtle custom cursor and purposeful micro-interactions | Fine pointer only; native focus and touch remain usable |
 
 ### Canonical menu
 
-All listed products are part of the prototype catalog. Product IDs are proposed stable internal identifiers. Prices are specified by the owner and are represented as integer EUR cents in code. The source of truth for implementation prices must become one typed catalog data module.
+All thirteen priced products appear in the pre-launch menu preview. Product IDs are proposed stable internal identifiers. Prices are specified by the owner and are represented as integer EUR cents in code. The source of truth for implementation prices is one typed catalog data module. The products are not currently orderable through the website.
 
 | ID | Category | Product | Price | Cents | Variant |
 |---|---|---|---:|---:|---|
@@ -86,7 +86,7 @@ All listed products are part of the prototype catalog. Product IDs are proposed 
 | yomari | Sweet & Pantry | Yomari (2 pcs.) | €3.00 | 300 | Standard |
 | chilly-oil | Sweet & Pantry | Chilly Oil | €4.00 | 400 | Standard |
 
-Feature Dal Bhat, Sekuwa, Thukpa, Sel Roti and Chatamari as cultural showcases or upcoming dishes if included in the visual experience. Those dishes are not currently priced or orderable. Do not invent prices, ingredients, allergen details or actual portion compositions. Dish descriptions, spice intensities and concept images require business verification before commercial use.
+Dal Bhat, Sekuwa, Thukpa, Sel Roti, Chatamari and Gulab Jamun may appear as cultural content. Those dishes are not currently priced or orderable. Do not invent prices, ingredients, allergen details or actual portion compositions. Dish descriptions, spice intensities and concept images require business verification before commercial use.
 
 Proposed delivery zones: Kallio, Punavuori, Kamppi, Töölö, Pasila and Myyrmäki. Do not imply confirmed delivery coverage, live routes or operational availability.
 
@@ -94,21 +94,21 @@ Proposed delivery zones: Kallio, Punavuori, Kamppi, Töölö, Pasila and Myyrmä
 
 | ID | Requirement | Acceptance evidence |
 |---|---|---|
-| HB-MENU-01 | Display all 13 supplied items, names and prices | Catalog assertion and UI test |
-| HB-MENU-02 | All and category filters, dish details and spice profile | Filter results and accessible selection tests |
-| HB-MENU-03 | Dry/Wet Chatpate option | Two explicitly selectable variants at €4.50 each |
-| HB-MENU-04 | Catalog data is independent of reusable menu presentation | Add test item without rewriting generic menu components |
-| HB-CART-01 | Add, remove and adjust quantities with live subtotal and line totals | Unit and browser tests |
-| HB-CART-02 | Distinct product/variant identity; identical selections may merge | Dry/Wet remains separate, same variant increments |
-| HB-CART-03 | Versioned local cart persistence with safe recovery | Reload, corrupted data, storage unavailable and obsolete product tests |
+| HB-MENU-01 | Display all 13 supplied items, names and exact prices as a preview | Catalog assertion and UI test |
+| HB-MENU-02 | All and category filters with accessible item selection | Filter results and keyboard selection tests |
+| HB-MENU-03 | Show Dry and Wet Chatpate options at €4.50 each | Both options are visible without active order controls |
+| HB-MENU-04 | Catalog data is independent of reusable menu presentation | Catalog row maps to the existing shared source of truth |
+| HB-CART-01 | Preserve existing add, remove and quantity domain behavior for future activation | Pure domain tests; controls are absent from the pre-launch page |
+| HB-CART-02 | Preserve distinct product/variant identity; identical selections may merge | Existing migration and domain tests keep Dry/Wet separate |
+| HB-CART-03 | Preserve versioned local cart persistence with safe recovery | Existing migration tests; page leaves saved data untouched |
 | HB-CART-04 | EUR integer-cent calculations and valid quantity bounds | Money tests, invalid quantities rejected |
-| HB-CART-05 | Accessible drawer with live count, empty state and focus restoration | Keyboard and browser tests |
-| HB-CHECKOUT-01 | Delivery or pickup selection and local order review | Both review paths exercised |
-| HB-CHECKOUT-02 | No real submission/payment or unnecessary customer data collection | Preview notice and no live order/payment network requests |
-| HB-DEL-01 | Proposed delivery zones and configurable hours, address, contact and ordering links | Clear labeling and safe links |
+| HB-CART-05 | Preserve accessible drawer implementation for future activation | Existing component tests; drawer is not mounted in the pre-launch page |
+| HB-CHECKOUT-01 | Preserve local delivery/pickup review code for future activation | Existing component and unit tests; checkout is not mounted in the pre-launch page |
+| HB-CHECKOUT-02 | Never submit a real order/payment or collect unnecessary customer data | No active order/payment network requests or transactional controls |
+| HB-DEL-01 | Planned delivery zones and configurable hours, pickup address, contact and links | Planned/unconfirmed details clearly labeled; safe links only |
 | HB-DEL-02 | Business information selected through configuration | Change approved test setting without modifying shared UI |
 
-A prototype default quantity cap of 99 per unique cart line is proposed for review. The cart should reject invalid quantities and invalid product/variant combinations; removal deletes the line. Never silently trust stale prices from stored cart records.
+A prototype default quantity cap of 99 per unique cart line is implemented. The dormant cart rejects invalid quantities and invalid product/variant combinations; removal deletes the line. Never silently trust stale prices from stored cart records.
 
 Example acceptance calculation: two Wet Chatpate (€9.00), one Dry Chatpate (€4.50) and one Chicken Momo (€7.00) produce €20.50. Removing Dry reduces the total to €16.00. Preview totals exclude unresolved delivery fees and taxes beyond the supplied product price. The real backend, if implemented later, must validate totals and operational rules.
 
@@ -133,37 +133,36 @@ Example acceptance calculation: two Wet Chatpate (€9.00), one Dry Chatpate (�
 
 ## 3. Conversion-focused experience storyboard
 
-The creative theme remains From Himalayan Fire to Nordic Nights. The earlier artistic chapters are now visual motifs within a practical conversion journey, not mandatory scroll stages.
+The current creative theme is Modern Kathmandu 2.0. The earlier From Himalayan Fire to Nordic Nights direction is historical and is superseded for the pre-launch website.
 
 | Order | Section | Purpose |
 |---:|---|---|
-| 1 | Floating header | Brand, section links and live bag count |
-| 2 | Hero | Cuisine, Helsinki location, signature momo photography and Order Now; See the Menu secondary |
-| 3 | Signature dishes | Four curated catalog products, prices, imagery and direct ordering controls |
-| 4 | How it works | Choose and customize, kitchen preparation, delivery or pickup |
-| 5 | Full menu | All 13 products with categories, selection, variants and Add to Bag |
-| 6 | Behind the kitchen | Verified kitchen imagery, preparation, ingredient sourcing and brand story |
-| 7 | Pantry spotlight | Chilly Oil photography and Add to Bag |
-| 8 | Launch offer | Optional approved direct-order promotion |
-| 9 | Customer reviews | Optional genuine reviews, verified ratings and permitted social content |
-| 10 | Packaging | Actual packaging imagery and substantiated claims |
-| 11 | Delivery and pickup | Proposed service areas, hours, fees, contact and ordering options |
-| 12 | FAQ | Dietary/allergen information, fees, scheduling and service questions |
-| 13 | Final CTA and footer | Direct access to ordering, brand and contact links |
+| 1 | Opening announcement and sticky navigation | Opening-soon status, section links and theme choice |
+| 2 | Hero | “Big flavours. Kathmandu soul.”, Helsinki location and Join the Waitlist / Explore Menu |
+| 3 | Signature dishes | Four catalog products, exact prices, mapped photos or honest placeholders, menu links |
+| 4 | How it works | Choose, prepare, deliver or collect, with unconfirmed operations disclosed |
+| 5 | Full menu | All 13 products, exact prices, categories and Chatpate options |
+| 6 | Our story | Kathmandu identity and clearly editorial stock photography |
+| 7 | Pantry spotlight | Chilly Oil catalog price, honest photo placeholder and menu link |
+| 8 | Launch offer | Hidden unless approved, evidenced and in date |
+| 9 | Delivery and pickup | Planned Helsinki service information, explicitly unconfirmed |
+| 10 | FAQ | Opening, service confirmation, allergens and prototype ordering status |
+| 11 | Waitlist and final CTA | Validated browser-only prototype form with no email persistence or transmission |
+| 12 | Footer | Brand, configured public contact links and return-to-top |
 
-A persistent mobile ordering bar and global order bag remain reachable throughout the page. Unverified optional sections are omitted from public-facing content rather than filled with invented claims. In development, clearly labeled fixtures may demonstrate conditional layouts.
+A persistent mobile waitlist CTA stays available without covering focused content. The active order bag, checkout, customer reviews and packaging/sustainability sections are hidden. Optional offers remain hidden unless approved and evidenced. The existing cart and migration stay intact for future activation. Unverified sections are omitted rather than filled with invented claims.
 
 ### Content and conversion behavior
 
-- Feature Chicken Momo, Chicken Choila, Chatpate and White Laphing as proposed editorial selections (not claimed bestsellers). Keep product IDs configurable. Show one-line draft descriptions, actual catalog prices and verified dietary/spice labels only. The same product configuration and add-to-cart behavior applies across signature cards, full menu and pantry. Chatpate requires a Dry/Wet choice in every entry path.
-- Order Now scrolls or links to the orderable menu when the bag is empty; when items exist, the mobile bar exposes the current bag and subtotal. See the Menu always goes to the full catalog. All preview actions clearly remain non-transactional. If a live direct-order endpoint is approved later, define its behavior separately.
-- Three steps: choose/customize, kitchen preparation, receive by delivery or collect. Only show actual preparation promises and delivery-time estimates when verified.
-- Behind the Kitchen: actual kitchen/preparation imagery and owner-approved two-sentence brand story. Do not treat generic food imagery, Unsplash or generated concepts as proof of hygiene, sourcing or actual procedures.
+- Feature Chicken Momo, Chicken Choila, Chatpate and White Laphing as proposed editorial selections (not claimed bestsellers). Keep product IDs and prices sourced from the canonical catalog. Use verified mapped photos or explicit placeholders. Do not publish unverified dietary, ingredient or spice claims. Signature actions jump to matching menu rows; they never add products.
+- Join the Waitlist points to the prototype form. Explore Menu points to the menu. The form validates email syntax in the browser, then its default adapter reports that no email was saved or sent. No real waitlist is claimed. Do not transmit or persist entered addresses.
+- Three steps: choose from the preview, preparation information to be confirmed, and planned delivery or collection with details still pending. Do not promise preparation or delivery timing.
+- Our Story: use owner-approved identity copy. Editorial food or table images must be identified as stock and never imply actual kitchen/preparation evidence.
 - Promotions: optional content model for approved offer, terms, dates, eligibility and CTA. Disabled by default; display-only in the initial prototype. No invented coupons, countdowns, discount math, redemption claims or misleading availability. Do not change supplied menu prices.
 - Reviews: optional genuine quotes, verified rating source, date and attribution/permission where relevant; disabled by default until evidence. Do not fabricate testimonials or aggregate ratings. No third-party ratings API integration in this release.
-- Packaging: actual photographs and substantiated heat, spill or material claims only; hide unverified sustainability language.
-- FAQ: 4–5 concise questions about vegetarian/vegan/halal/gluten-free options, allergen information, minimum order/delivery fees, advance/group orders and pickup/delivery. Use verified answers or clear pending information, not unsupported assurances. The prototype FAQ must not claim safe consumption for an allergy or real scheduling.
-- Mobile bar: safe-area-aware sticky ordering action with appropriate content clearance, keyboard behavior and focus management. Hide or adapt when the modal bag is open. Do not block a visitor's access to other content.
+- Reviews and packaging: omit sections while no approved review evidence or packaging facts are available.
+- FAQ: concise opening, delivery/pickup, allergen and current website-scope answers. Keep ingredients and allergen data explicitly unverified; never claim an item is safe for an allergy.
+- Mobile waitlist bar: safe-area-aware CTA with page clearance and keyboard behavior. Hide while an email field or theme selector has focus. Do not block a visitor's access to other content.
 
 ### Content publication policy
 
@@ -251,7 +250,7 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 ### P0: Audit, requirements and architecture
 
-**Status:** Ready for review. See the [P0 review index](docs/architecture/architecture-overview.md) and [audit evidence](progress.md). G0 awaits explicit approval.
+**Status:** Conditionally accepted for P1 by the owner. See the [P0 review index](docs/architecture/architecture-overview.md) and [P1 evidence](progress.md).
 
 1. Audit repository state, instructions, dependencies and any existing implementations.
 2. Determine how the new immersive project relates to the previous static prototype.
@@ -269,7 +268,7 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 ### P1: Application foundation
 
-**Status:** Not started.
+**Status:** Accepted by owner. [Foundation decision](docs/architecture/decisions/0001-p1-foundation.md) and [verification evidence](progress.md) are recorded.
 
 - Establish Vite, React and strict TypeScript.
 - Pin compatible tools and pnpm lockfile.
@@ -282,22 +281,22 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 **Gate G1:** Internal verification. Move only after evidence is recorded.
 
-### P2: Accessible storefront and reusable UI
+### P2: Accessible pre-launch website and reusable UI
 
-**Status:** Not started.
+**Status:** Ready for owner review. The revised direction and scope are recorded in [decision 0003](docs/architecture/decisions/0003-p2-prelaunch.md) and [progress.md](progress.md).
 
-- Develop design tokens and justified reusable primitives.
-- Build responsive page shell, header, photographic hero, signature dishes, how-it-works, full menu layout, kitchen, pantry, conditional offer/review, packaging, delivery, FAQ, final CTA and footer. Use development fixtures until verified content is available.
-- Implement the mobile sticky ordering bar layout, safe-area clearance and accessible FAQ; wire common ordering actions fully in P5.
-- Establish local asset manifest; use supplied concept images or verify appropriate photos from [Unsplash Nepali food search](https://unsplash.com/s/photos/nepali-food). Verify image-level rights and provenance. Prepare responsive AVIF/WebP crops and accessible alternative text.
-- Implement smooth scrolling with Lenis and coordinated GSAP/ScrollTrigger, with native and reduced-motion behavior preserved.
-- Establish loading, empty and error states.
-- Ensure semantic content and navigation without WebGL.
-- Validate a second theme fixture to demonstrate brand-neutral primitives.
+- Apply the approved Modern Kathmandu 2.0 palette, Bricolage Grotesque headings and DM Sans interface/body text. Support light, dark and system themes with persistent selection, flash prevention, reduced-motion handling and tested contrast.
+- Build the responsive page in the storyboard order with opening-soon status, sticky navigation, photo hero, signatures, how-it-works, all 13 catalog items, story, Chilly Oil, optional approved offer, planned service details, FAQ, prototype waitlist and footer.
+- Keep product names, exact prices, categories and Chatpate options sourced from the canonical catalog. Signature links lead to matching preview entries. Do not mount bag or checkout controls.
+- Implement a validated email field with a replaceable adapter. The default prototype adapter must not persist or transmit the address and must not report successful signup.
+- Show only verified/mapped photos. Use honest placeholders for unresolved dish mappings and editorial captions for stock context images. Keep preserved source originals outside the public directory and exclude them from source publication until rights review is complete.
+- Retain Lenis, GSAP and ScrollTrigger for reduced-motion-aware, responsive enhancement. Keep WebGL unmounted until P3.
+- Omit reviews and packaging/sustainability sections without approved evidence. Leave optional promotion disabled until approved.
+- Ensure semantics, keyboard access, responsive layout and an accessible static experience independent of WebGL.
 
-**Acceptance criteria:** HB-ARCH-02, HB-A11Y-01, HB-A11Y-02 and HB-RESP-01. Visual review of desktop and mobile layouts, keyboard navigation, consistent spacing/type, CTA/accessibility review, hidden unapproved content and no unintended overflow. No 3D dependency for basic browsing.
+**Acceptance criteria:** HB-ARCH-02, HB-A11Y-01, HB-A11Y-02, HB-RESP-01, HB-MENU-01 through HB-MENU-04 and HB-CONV-01 through HB-CONV-08. Verify both themes, menu accuracy, waitlist behavior, keyboard navigation, desktop/mobile layouts, no unintended overflow and no real email transmission. Retain the cart migration and confirm pre-existing saved data is untouched by this page.
 
-**Gate G2:** Visual and architectural readiness review. Record any required design changes before implementing WebGL enhancements.
+**Gate G2:** Stop for visual, architecture and content review. P3 is not authorized by P2 completion and requires a separate owner decision.
 
 ### P3: Reusable WebGL image-rendering foundation
 
@@ -332,7 +331,7 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 ### P5: Menu, cart and checkout preview
 
-**Status:** Not started.
+**Status:** Deferred. The P2 pre-launch website hides transactional controls. Re-enabling them requires separate owner authorization and updated product/legal content review.
 
 - Define typed catalog source with all 13 products and supplied prices.
 - Implement categories, filtering, details, verified spice/dietary indicators, variant selection and accessible Add to Bag controls. Connect featured products, pantry, full menu and mobile ordering actions to the same catalog and cart APIs.
@@ -456,12 +455,12 @@ The [P0 review index](docs/architecture/architecture-overview.md) links the deli
 
 | Stage | Required documents |
 |---|---|
-| P0, before implementation | progress.md; docs/product/business-requirements.md; docs/product/non-functional-requirements.md; docs/product/user-journeys.md (conversion journey); docs/product/content-verification.md; docs/architecture/architecture-overview.md; docs/architecture/project-structure.md; docs/architecture/module-boundaries.md; docs/architecture/modularity-and-reusability.md; docs/design/creative-direction.md; docs/design/design-system.md; docs/experience/webgl-architecture.md; docs/experience/scene-storyboard.md; docs/quality/testing-strategy.md; docs/quality/performance-budgets.md |
-| P1–P4, as implemented | Architecture decisions under docs/architecture/decisions/; docs/design/design-tokens.md; docs/design/component-guidelines.md; docs/experience/scene-development.md; docs/experience/photographic-assets.md; docs/experience/motion-system.md; docs/experience/image-rendering.md; docs/experience/fallback-strategy.md |
+| P0, before implementation | progress.md; docs/product/business-requirements.md; docs/product/non-functional-requirements.md; docs/product/user-journeys.md; docs/product/content-verification.md; docs/architecture/architecture-overview.md; docs/architecture/project-structure.md; docs/architecture/module-boundaries.md; docs/architecture/modularity-and-reusability.md; docs/design/creative-direction.md; docs/design/design-system.md; docs/experience/webgl-architecture.md; docs/experience/scene-storyboard.md; docs/quality/testing-strategy.md; docs/quality/performance-budgets.md |
+| P1–P4, as implemented | Architecture decisions under docs/architecture/decisions/; docs/design/design-tokens.md; docs/experience/photographic-assets.md; docs/experience/scene-storyboard.md; docs/experience/webgl-architecture.md; docs/quality/testing-strategy.md; docs/testing.md |
 | P5–P6, as implemented | docs/architecture/state-management.md; docs/architecture/data-flow.md; docs/engineering/configuration.md; docs/engineering/integration-contracts.md; docs/engineering/security-and-privacy.md; docs/engineering/error-handling.md; docs/experience/asset-strategy.md |
 | P7–P8, before release | docs/design/accessibility.md; docs/design/responsive-design.md; docs/experience/asset-licenses.md; docs/quality/browser-compatibility.md; docs/quality/acceptance-criteria.md; docs/quality/release-checklist.md; docs/operations/deployment.md; docs/operations/troubleshooting.md; CHANGELOG.md |
 
-READMEs and AGENTS.md files at deeper locations should be added only where a module needs specific instructions.
+Earlier procedural-prototype notes are retained under `docs/archive/earlier-prototype/` for historical reference and are not active specifications. READMEs and AGENTS.md files at deeper locations should be added only where a module needs specific instructions.
 
 P0 documents expand the baseline below and link to requirement IDs rather than duplicating the menu or the permanent rules. Maintain one authoritative source for each requirement, decision and implementation claim.
 
@@ -469,7 +468,7 @@ P0 documents expand the baseline below and link to requirement IDs rather than d
 
 | Topic | Risk or open question | Proposed handling |
 |---|---|---|
-| Repository | Workspace contains an earlier prototype and no Git metadata | Confirm the authoritative checkout or authorize establishing a private baseline in this workspace before P1 |
+| Repository | Existing Git metadata has one bootstrap commit; P1 and an earlier storefront are present together as uncommitted changes | Preserve changes. Do not call the combined tree a P1-only baseline. Verify exact source boundary and remote access before any publication |
 | Food realism and rights | Generic, mismatched or unlicensed imagery may misrepresent dishes | Prefer actual kitchen photography; verify sources (including Unsplash candidates), mark concepts and document replacements |
 | Performance | Large textures or continuous effects may overload mobile GPUs | Responsive optimized assets, quality tiers, on-demand rendering and static fallback |
 | Scope | Too much engine abstraction could delay the product | Single app, minimal interfaces, proven reuse before extraction |
@@ -480,7 +479,7 @@ P0 documents expand the baseline below and link to requirement IDs rather than d
 | Shipping methods | Availability and costs unknown | Local delivery/pickup review only, no real commitments |
 | Brand and assets | Rights and usage need confirmation for commercial release | Original or licensed assets with attribution records |
 | Future backend | EmberCloud integration is not yet designed for this prototype | Keep neutral adapter contracts and defer real implementation |
-| Approval | P0 documentation not yet accepted | Require G0 review before production implementation |
+| Approval | P1 accepted and revised P2 ready for owner review | Review G2 before any P3 WebGL work; P3 requires explicit owner authorization |
 
 ## 9. Final review and handover evidence
 
@@ -500,4 +499,4 @@ Final handover must include:
 
 ## 10. Immediate next action
 
-Review the [P0 package](docs/architecture/architecture-overview.md) and record G0 approval of the architecture, photo-first creative direction, frontend-only scope and technical baseline. Confirm the authoritative workspace or repository strategy. Once approved, begin P1. Keep package installation, production integrations and publication within their separately authorized scope.
+Review the revised pre-launch website and [P2 evidence](progress.md) at G2. Resolve the exact P1-only repository checkpoint and GitHub connectivity before preparing the first push. Do not begin P3 until the owner reviews P2 and explicitly authorizes it.
