@@ -1,6 +1,6 @@
 # Progress
 
-## P2 pre-launch website ready for owner review
+## P2 pre-launch website committed locally for owner review
 
 The owner revised the product scope to a pre-launch promotional website. The implementation follows Modern Kathmandu 2.0 and keeps order/checkout controls out of the active page while retaining the catalog, cart and P1 migration.
 
@@ -23,11 +23,14 @@ The owner revised the product scope to a pre-launch promotional website. The imp
 
 ### GitHub baseline status
 
-`origin` now contains the exact supplied URL `https://github.com/romanshrestha20/HungryBites.git`. A local `p2/kathmandu-prelaunch` branch exists. The local branch still has the combined uncommitted P1 and earlier storefront changes plus the revised P2. The only existing commit is `2f6c593`, the bootstrap commit. `.p1-baseline` is the recoverable **pre-P1** archive, not an exact P1 checkpoint. I did not label or commit the mixed tree as a P1 baseline.
+`origin` is `https://github.com/romanshrestha20/HungryBites.git`; read-only `git ls-remote --heads origin` succeeded and returned no heads. The local `p2/kathmandu-prelaunch` branch contains the two baseline commits below plus this progress update; `main` remains at the bootstrap commit. The tracked and untracked working tree is clean. This baseline records the actual integrated P1/P2 implementation and does not invent an earlier P1 checkpoint. `.p1-baseline`, original photographs, private provenance/checksum records, and superseded local derivatives remain ignored.
 
-The owner reported that GitHub is empty/public, but live remote verification failed because GitHub DNS could not resolve and the browser tool could not open the repository. No push occurred. No `.env` files or files under `.github` were found; `.p1-baseline` and source originals are ignored. Baseline/push readiness remains blocked on exact P1 checkpoint preparation and GitHub connectivity.
+| Local baseline commit | Responsibility |
+|---|---|
+| `5ca03aa` · `feat: add Kathmandu prelaunch storefront baseline` | Pinned runtime/tooling, architecture and design foundations, catalog/cart migration, storefront features, tests and current public image variants. |
+| `3dd9b30` · `docs: consolidate P1 and P2 owner review records` | Current project guidance, approved decisions, detailed specifications, archived prototype notes and P2 evidence. |
 
-G2 now needs owner review of visual composition and placeholder coverage. WebGL is not active. Physical-device, field performance and future live-service checks remain outside P2.
+No push occurred. The empty remote remains untouched pending separate owner review and authorization. P2 is accepted and ready for baseline review. WebGL is not active; physical-device, field-performance and future live-service checks remain outside P2.
 
 ## P2 cleanup and consolidation pass
 
@@ -35,7 +38,7 @@ G2 now needs owner review of visual composition and placeholder coverage. WebGL 
 - Made image descriptors feature-owned and replaceable through `src/features/menu/photos.ts` and `src/features/kitchen/media.ts`. Removed photographer/source metadata from customer-facing descriptors and captions. The generic `Photo` component, responsive derivatives, alt text, focal points and unavailable-image fallback remain reusable. The active photography document now contains replacement guidance only.
 - Preserved all ten source photographs. Their ten-entry checksum manifest verifies successfully. Moved six unused generated WebPs byte-for-byte into ignored private local storage, then removed them from `public/images/`; their SHA-256 values match the former public copies. Detailed intake/license notes are privately retained and not included in the public build.
 - Archived eleven superseded root-level procedural-prototype documents under `docs/archive/earlier-prototype/`. `PLAN.md` now identifies the current active documentation set and marks the archive historical. No empty source directories remain. No package dependency was removed: all retained production and verification dependencies remain needed, and the explicitly required Three.js/R3F/Drei, GSAP and Lenis stack stays installed.
-- GitHub read-only `git ls-remote --heads origin` completed successfully and returned no remote heads, confirming the remote is empty. The local branch still has the mixed P1/P2 implementation uncommitted and the only commit remains the bootstrap commit. This is not a reviewable baseline yet; after owner review, create the approved local checkpoint before any publish action. No staging, commit or push occurred in this pass.
+- The integrated P1/P2 baseline is now committed locally. The ignored recovery archive and private photo records remain uncommitted and excluded. No remote action occurred.
 
 | Cleanup verification | Result |
 | --- | --- |
@@ -45,7 +48,7 @@ G2 now needs owner review of visual composition and placeholder coverage. WebGL 
 | Asset integrity | All 10 source originals passed the preserved checksum manifest. All 6 archived legacy derivatives matched their original hashes. |
 | Visual review | The current browser suite verifies overflow at desktop and mobile breakpoints. The earlier P2 manual desktop/mobile review remains applicable because this pass changed the section label, documentation and unused assets, not layout styles. |
 
-P2 cleanup is ready for owner review. P3 has not started; no deploy or push was performed.
+P2 cleanup is accepted. P3 has not started; no deploy or push was performed.
 
 ## P1 foundation accepted
 
