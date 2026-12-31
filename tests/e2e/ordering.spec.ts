@@ -65,17 +65,21 @@ test('waitlist validates locally and clearly reports the unconfigured prototype'
 
 test('theme choices persist and system mode follows the OS', async ({ page }) => {
   await page.goto('/');
-  const theme = page.getByRole('combobox', { name: 'Colour theme' });
-  await theme.selectOption('dark');
+  const light = page.getByRole('button', { name: 'Light theme' });
+  const dark = page.getByRole('button', { name: 'Dark theme' });
+  const system = page.getByRole('button', { name: 'System theme' });
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await dark.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('hungry-bites-theme'))).toBe('dark');
   await page.reload();
-  await expect(theme).toHaveValue('dark');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await theme.selectOption('system');
+  await system.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(system).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('FAQ, prototypes and light theme pass accessibility checks with reduced motion', async ({ page }) => {
@@ -87,7 +91,7 @@ test('FAQ, prototypes and light theme pass accessibility checks with reduced mot
   expect(await page.locator('#faq summary').first().evaluate((summary) => (summary.parentElement as HTMLDetailsElement).open)).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(results.violations).toEqual([]);
-  await page.getByRole('combobox', { name: 'Colour theme' }).selectOption('dark');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
   await expect.poll(() => page.evaluate(() => document.getAnimations().every((animation) => animation.playState === 'finished'))).toBe(true);
   const darkResults = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(darkResults.violations).toEqual([]);

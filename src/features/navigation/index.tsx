@@ -1,6 +1,6 @@
 import { brand } from '../../config/brand.config';
 import { Icon } from '../../shared/ui/Icon';
-import type { ThemeChoice } from '../theme';
+import { ThemeSwitcher, type ThemeChoice } from '../theme';
 import styles from './navigation.module.css';
 
 export function Navigation({ choice, onThemeChange }: { choice: ThemeChoice; onThemeChange: (choice: ThemeChoice) => void }) {
@@ -11,12 +11,7 @@ export function Navigation({ choice, onThemeChange }: { choice: ThemeChoice; onT
         <span><Icon name="spark" /></span>{brand.name}
       </a>
       <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#faq">FAQ</a></nav>
-      <label className={styles.themeControl}>
-        <span className="sr-only">Colour theme</span>
-        <select className="themeSelect" value={choice} onChange={(event) => onThemeChange(event.target.value as ThemeChoice)}>
-          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-        </select>
-      </label>
+      <div className={styles.themeControl}><ThemeSwitcher choice={choice} onChange={onThemeChange} /></div>
     </header>
   </>;
 }

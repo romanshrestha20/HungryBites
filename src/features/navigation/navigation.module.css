@@ -18,7 +18,6 @@
   .bar nav a { font-size:.8rem; }
   .brand { gap:.35rem; }
   .brand span { width:1.8rem; height:1.8rem; }
-  .themeSelect { max-width:5.2rem; padding-inline:.45rem; }
   .dock { position:fixed; z-index:var(--nav-layer); inset:auto 0 0; min-height:var(--dock-size); padding:.55rem var(--gutter) max(.55rem,env(safe-area-inset-bottom)); border-top:1px solid var(--border); display:block; background:var(--surface); box-shadow:0 -.35rem 1.5rem #19171415; }
   :global(body:has(input:focus, textarea:focus, select:focus)) .dock { opacity:0; pointer-events:none; }
 }
