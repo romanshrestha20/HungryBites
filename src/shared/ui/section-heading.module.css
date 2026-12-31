@@ -1,0 +1,4 @@
+.heading { display:flex; justify-content:space-between; align-items:end; gap:var(--space-4); margin-bottom:clamp(1.4rem,3vw,2.75rem); }
+.heading h2 { margin-top:.4rem; }
+.aside { color:var(--muted); max-width:24rem; }
+@media (max-width:48rem) { .heading { display:grid; align-items:start; gap:.85rem; } }

@@ -1,0 +1,7 @@
+.disclosure { border-top:1px solid var(--border); }
+.disclosure:last-child { border-bottom:1px solid var(--border); }
+.disclosure summary { min-height:var(--target); list-style:none; cursor:pointer; padding:1rem .15rem; display:flex; gap:.75rem; align-items:center; justify-content:space-between; font-weight:700; }
+.disclosure summary::-webkit-details-marker { display:none; }
+.disclosure svg { flex:none; width:1.1rem; height:1.1rem; color:var(--accent-text); transition:transform var(--fast); }
+.disclosure[open] svg { transform:rotate(45deg); }
+.disclosure > div { color:var(--muted); padding:0 .45rem 1.15rem .15rem; max-width:60ch; }

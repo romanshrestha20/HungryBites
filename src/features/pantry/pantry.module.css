@@ -1,0 +1,8 @@
+.pantry { padding-block:var(--section-space); }
+.grid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,5vw,5rem); }
+.photo { position:relative; width:100%; overflow:hidden; min-height:13rem; aspect-ratio:1.25; border-radius:var(--radius-media); background:var(--raised); }
+.photo figcaption { position:absolute; inset:auto .65rem .65rem; width:max-content; max-width:calc(100% - 1.3rem); padding:.3rem .6rem; border-radius:var(--pill); background:var(--surface); color:var(--text); font-size:.75rem; }
+.content { display:grid; gap:.9rem; justify-items:start; }
+.content > p { max-width:32rem; }
+.price { font-weight:var(--weight-price); font-size:1.15rem; }
+@media (max-width:46rem) { .grid { grid-template-columns:1fr; } .photo { order:2; aspect-ratio:1.9; } }

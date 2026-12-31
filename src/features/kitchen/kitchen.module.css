@@ -1,0 +1,7 @@
+.section { padding-block:var(--section-space); }
+.grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(1.5rem,5vw,5rem); }
+.copy h2 { margin:.5rem 0 1rem; }
+.copy > p:last-child { color:var(--muted); max-width:38ch; }
+.image { aspect-ratio:1.45; overflow:hidden; border-radius:var(--radius-media); }
+.figure figcaption { color:var(--muted); font-size:.72rem; margin-top:.5rem; }
+@media (max-width:46rem) { .grid { grid-template-columns:1fr; } }

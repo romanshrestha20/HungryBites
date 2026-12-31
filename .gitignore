@@ -4,3 +4,7 @@ dist/
 playwright-report/
 test-results/
 .env*
+
+.p1-baseline/
+assets/photography/originals/
+assets/photography/private/

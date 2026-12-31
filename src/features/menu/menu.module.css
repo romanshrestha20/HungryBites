@@ -1,0 +1,27 @@
+.menu { padding-block:var(--section-space); background:var(--section-gradient); }
+.intro { margin:-1.35rem 0 1.5rem; color:var(--muted); }
+.filters { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.55rem; }
+.filters button { padding-inline:.85rem; }
+.menuGrid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(17rem,.9fr); gap:clamp(1rem,5vw,5rem); align-items:start; }
+.preview { border:1px solid var(--border); border-radius:var(--radius-media); overflow:hidden; background:var(--surface); position:sticky; top:calc(var(--header-offset) + .75rem); }
+.media { aspect-ratio:1.65; position:relative; overflow:hidden; background:var(--raised); }
+.media figcaption { position:absolute; inset:auto auto .6rem .6rem; max-width:calc(100% - 1.2rem); padding:.25rem .55rem; border-radius:var(--pill); background:#17181cec; color:#fffbf5; font-size:.65rem; }
+.detail { display:grid; justify-items:start; gap:.65rem; padding:var(--space-4); }
+.detail h3 { font-size:clamp(1.7rem,3.8vw,3.45rem); font-weight:var(--weight-product); }
+.price { font-weight:var(--weight-price); font-size:1.1rem; }
+.variant,.previewNote { color:var(--muted); font-size:.88rem; }
+.list { margin:0; padding:0; list-style:none; border-top:1px solid var(--border); }
+.list li:target { outline:2px solid var(--focus); outline-offset:3px; }
+.row { display:flex; width:100%; min-height:4rem; align-items:center; justify-content:space-between; text-align:left; gap:.65rem; padding:.55rem .7rem; border:0; border-bottom:1px solid var(--border); background:transparent; transition:background var(--fast); }
+.row:hover,.row[aria-pressed=true] { background:var(--raised); }
+.row[aria-pressed=true] { box-shadow:inset 3px 0 var(--accent); }
+.rowName { min-width:0; }
+.row strong { display:block; font-size:clamp(.95rem,1.5vw,1.13rem); font-weight:var(--weight-product); }
+.row small { display:block; color:var(--muted); font-size:.74rem; }
+.rowPrice { flex:none; text-align:right; white-space:nowrap; font-size:.9rem; font-weight:var(--weight-price); }
+@media (max-width:46rem) {
+  .menuGrid { display:flex; flex-direction:column-reverse; gap:1.25rem; }
+  .preview,.list { width:100%; }
+  .preview { position:static; }
+}
+@media (max-width:22rem) { .row { padding-inline:.35rem; } .rowPrice { font-size:.8rem; } }

@@ -1,0 +1,7 @@
+.stepsSection { padding-block:clamp(2.4rem,5.75vw,5.35rem); border-bottom:1px solid var(--border); }
+.steps { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,5vw,4rem); margin:0; padding:0; }
+.steps li { display:flex; align-items:start; gap:.85rem; }
+.steps svg { width:2.55rem; height:2.55rem; flex:none; color:var(--accent-text); border:1px solid var(--border); padding:.48rem; border-radius:50%; }
+.steps h3 { font-size:1.5rem; margin-bottom:.35rem; }
+.steps p { max-width:32ch; }
+@media (max-width:44rem) { .steps { grid-template-columns:1fr; gap:1.25rem; } }

@@ -1,0 +1,4 @@
+.section { padding-block:clamp(2rem,4vw,3.8rem); border-top:1px solid var(--border); }
+.content { display:flex; align-items:start; gap:1rem; }
+.content svg { color:var(--accent-text); width:2.4rem; height:2.4rem; flex:none; }
+.content h2 { font-size:clamp(1.45rem,3vw,2.4rem); margin-bottom:.45rem; }

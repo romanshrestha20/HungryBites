@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-theme-choice="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0D0C0B" />
-  <meta name="description" content="Hand-pleated momos and Himalayan street food, handcrafted in Helsinki. Explore the Hungry Bites menu." />
-  <link rel="preload" as="image" href="images/momo-small.webp" media="(max-width: 650px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="images/momo.webp" media="(min-width: 650.01px)" fetchpriority="high" />
-  <title>Hungry Bites — Nepali Cloud Kitchen in Helsinki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <meta name="description" content="Big flavours. Kathmandu soul. Authentic Nepali street food. Opening soon in Helsinki." />
+  <title>Hungry Bites — Opening soon in Helsinki</title>
+  <script>
+    (() => {
+      let choice = 'light';
+      try {
+        const saved = localStorage.getItem('hungry-bites-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') choice = saved;
+      } catch {}
+      const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.themeChoice = choice;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#17181C' : '#FFFBF5';
+    })();
+  </script>
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

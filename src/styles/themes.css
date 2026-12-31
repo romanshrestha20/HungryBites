@@ -1,0 +1,83 @@
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #17181c;
+  --surface: #24252a;
+  --raised: #2e3036;
+  --text: #fffbf5;
+  --muted: #b8b4af;
+  --accent: #ff7948;
+  --accent-hover: #ffb65c;
+  --accent-foreground: #17181c;
+  --link: #ffab8b;
+  --freshness: #82c9a0;
+  --border: #383a40;
+  --border-strong: #666971;
+  --focus: #ffb65c;
+  --success: #82c9a0;
+  --error: #ff9a91;
+  --ink: #17181c;
+  --hero-gradient: linear-gradient(112deg, #17181c 45%, #59301f 100%);
+  --cta-gradient: linear-gradient(110deg, #ff7948, #ffb65c);
+  --freshness-gradient: linear-gradient(120deg, #1d3027, #315a43);
+  --section-gradient: linear-gradient(120deg, #17181c, #2e3036);
+}
+
+html[data-theme='light'] [data-surface='night'] {
+  color-scheme: dark;
+  --bg: #17181c;
+  --surface: #24252a;
+  --raised: #2e3036;
+  --text: #fffbf5;
+  --muted: #b8b4af;
+  --accent: #ff7948;
+  --accent-hover: #ffb65c;
+  --accent-foreground: #17181c;
+  --link: #ffab8b;
+  --freshness: #82c9a0;
+  --border: #383a40;
+  --border-strong: #666971;
+  --focus: #ffb65c;
+  --success: #82c9a0;
+  --error: #ff9a91;
+  --ink: #17181c;
+  --hero-gradient: linear-gradient(112deg, #17181c 45%, #59301f 100%);
+  --cta-gradient: linear-gradient(110deg, #ff7948, #ffb65c);
+  --freshness-gradient: linear-gradient(120deg, #1d3027, #315a43);
+  --section-gradient: linear-gradient(120deg, #17181c, #2e3036);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme='dark'] [data-surface='day'] {
+  color-scheme: dark;
+  --bg: #24252a;
+  --surface: #2e3036;
+  --raised: #383a40;
+  --text: #fffbf5;
+  --muted: #b8b4af;
+  --accent: #ff7948;
+  --accent-hover: #ffb65c;
+  --accent-foreground: #17181c;
+  --link: #ffab8b;
+  --freshness: #82c9a0;
+  --border: #383a40;
+  --border-strong: #666971;
+  --focus: #ffb65c;
+  --success: #82c9a0;
+  --error: #ff9a91;
+  --ink: #17181c;
+  --hero-gradient: linear-gradient(112deg, #17181c 45%, #59301f 100%);
+  --cta-gradient: linear-gradient(110deg, #ff7948, #ffb65c);
+  --freshness-gradient: linear-gradient(120deg, #1d3027, #315a43);
+  --section-gradient: linear-gradient(120deg, #24252a, #2e3036);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+html, body, [data-surface] {
+  transition: background-color var(--slow) var(--ease), color var(--slow) var(--ease), border-color var(--slow) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, [data-surface] { transition-duration: .01ms; }
+}
