@@ -10,7 +10,7 @@
 
 ## P2.1 baseline stabilization
 
-- Audited local history, current `main`, topic branch and GitHub state before making changes. Local `main` began at `2f6c593`; the P2 topic was at `07f6d92` and matched `origin/p2/kathmandu-prelaunch`. GitHub reports the topic branch as the default, with no remote `main`, no open pull requests and no required status checks. P2.1 keeps history linear and fast-forwards local `main` to the verified topic head; the remote branch update remains to be verified.
+- Audited local history, current `main`, topic branch and GitHub state before making changes. Local `main` began at `2f6c593`; the P2 topic was at `07f6d92` and matched `origin/p2/kathmandu-prelaunch`. GitHub reports the topic branch as the default, with no remote `main`, no open pull requests and no required status checks. P2.1 fast-forwarded local `main` to the verified topic head. An attempt to publish was rejected by automatic approval review because it would publish the baseline to the external GitHub remote; no remote refs changed.
 - Lifted selected product and menu category into App composition. A category change preserves the current dish when visible, otherwise chooses the first filtered item. Signature and pantry links restore All and select their target so each hash destination remains visible. Regression coverage checks selected-row/detail agreement, signature and pantry navigation from filtered lists, rapid filter changes and the explicit Vegetarian subset.
 - Added `.github/workflows/ci.yml` for frozen pnpm installation, typecheck, lint, Vitest, Chromium Playwright and production build on `main` and P2 branches. The workflow has not yet run on GitHub because no remote `main` exists in the audited state.
 - Moved the unused procedural `SceneLayer`, scenes, generated food geometry, particles, tableware, stage hook and pointer hook to `docs/archive/earlier-prototype/source/`. Removed their active imports and excluded the archival snapshot from TypeScript and ESLint. Three.js, React Three Fiber and Drei remain pinned. The production build contains no Three.js/WebGL chunk and browser checks still find no Canvas.
@@ -24,7 +24,7 @@
 | `pnpm test` | Passed: 20 tests across 6 files. |
 | `pnpm test:e2e` | Passed: 21 Chromium tests, including menu filter/selection, signature and pantry links, theme, reduced motion, waitlist, saved bag preservation, touch scrolling and seven responsive widths. |
 | `pnpm build` | Passed. Entry: 88.37 kB gzip; CSS: 6.31 kB gzip. Lenis, ScrollTrigger and GSAP are lazy chunks; no Three.js chunk is present. Existing Zod annotation-comment notices remain. |
-| CI workflow | Added for `main` and P2 branches. GitHub Actions status is pending the non-force remote baseline update. |
+| CI workflow | Added for `main` and P2 branches. No GitHub Actions run exists yet because the remote baseline push was blocked by automatic approval review. |
 
 The saved-cart migration and storage behavior remain unchanged; browser coverage confirms a stored v1 bag remains untouched by the pre-launch page. All 13 products and prices, theme persistence, waitlist prototype and Modern Kathmandu 2.0 remain intact. P2.1 stops for owner review. P3 has not started.
 
