@@ -1,5 +1,21 @@
 # Progress
 
+## P2.5 local main baseline verified for publication
+
+- Confirmed local `main` was clean at `74b6d94` before verification and the approved 13-skill framework is present. `origin/main` did not exist; the existing remote topic branch remains `p2/kathmandu-prelaunch`.
+- The first fresh typecheck found two unsupported `Node.remove()` calls in the screenshot cleanup of `tests/e2e/ordering.spec.ts`. Changed them to guarded `parentNode.removeChild()` calls. This only changes test cleanup behavior and does not affect the storefront.
+
+| Baseline check | Result |
+| --- | --- |
+| `pnpm install --offline --frozen-lockfile --strict-peer-dependencies` | Passed; dependencies already matched the lockfile. |
+| `pnpm typecheck` | Passed after the test cleanup type fix. |
+| `pnpm lint` | Passed. |
+| `pnpm test` | Passed: 20 tests across 6 files. |
+| `pnpm test:e2e` | Passed: 21 Chromium tests across the configured 320–1920 px viewport matrix. Required local server permission for `127.0.0.1:4173`. |
+| `pnpm build` | Passed. HTML-first entry is 88.37 kB gzip; CSS is 6.31 kB gzip. Existing Zod annotation-comment notices remain. |
+
+Remote publication and GitHub Actions are pending. P3 has not started; proceed only after the normal push and exact-commit CI results pass.
+
 ## HungryBites agent framework established for owner review
 
 - Added 13 focused role skills under `.agents/skills/`, adapted from the existing EmberCloud project role guidance where applicable and tailored to HungryBites' frontend, motion, photographic WebGL, performance, accessibility, and pre-launch boundaries.

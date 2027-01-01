@@ -134,7 +134,7 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect(page.getByText('Email address', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.getByText('Prototype form. It validates in your browser and does not save or send email addresses.')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-dark-full.png'), fullPage: true, animations: 'disabled' });
-  await desktopCaptureOverride.evaluate((element) => element.remove());
+  await desktopCaptureOverride.evaluate((element) => element.parentNode?.removeChild(element));
 
   await page.goto('/#menu');
   const desktopPreview = page.locator('#menu-preview');
@@ -165,7 +165,7 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const mobileCaptureOverride = await page.addStyleTag({ content: '[data-scroll-chrome]{position:static!important;inset:auto!important}' });
   await page.screenshot({ path: testInfo.outputPath('mobile-full.png'), fullPage: true, animations: 'disabled' });
-  await mobileCaptureOverride.evaluate((element) => element.remove());
+  await mobileCaptureOverride.evaluate((element) => element.parentNode?.removeChild(element));
   expect(pageErrors).toEqual([]);
 });
 
