@@ -16,7 +16,7 @@ const featureBoundaries = features.map((feature) => ({
 }));
 
 export default ts.config(
-  { ignores: ['dist', 'test-results', 'playwright-report', '.p1-baseline', '.pnpm-store', '.github/modernize/.runtime'] },
+  { ignores: ['dist', 'test-results', 'playwright-report', '.p1-baseline', '.pnpm-store', '.github/modernize/.runtime', 'docs/archive/earlier-prototype/source/**'] },
   { ...eslint.configs.recommended, files: ['**/*.{ts,tsx,js}'] },
   ...ts.configs.recommended,
   {

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import type { Stage } from './useMotion';
+import type { Stage } from './useStages';
 
 export function usePointerMotion({
   root, geometry, immersive, reduced,
