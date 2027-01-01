@@ -35,13 +35,13 @@ export function App() {
   const compact = useMedia(`(max-width: ${experience.compactWidth}px)`);
   const [imageReady, setImageReady] = useState(!heroPhoto);
   const [selected, setSelected] = useState<Product>(firstProduct);
-  const { choice, setChoice } = useTheme();
+  const { resolved, setChoice } = useTheme();
   usePageMotion(root, reduced, compact, imageReady);
   const oil = findProduct('chilly-oil');
 
   return <>
     <a className="skip" href="#main">Skip to content</a>
-    <Navigation choice={choice} onThemeChange={setChoice} />
+    <Navigation resolved={resolved} onThemeChange={setChoice} />
     <main ref={root} id="main" tabIndex={-1}>
       <Hero photo={heroPhoto} onImageSettled={() => setImageReady(true)} />
       <FeaturedProducts products={signatures} onSelect={setSelected} />

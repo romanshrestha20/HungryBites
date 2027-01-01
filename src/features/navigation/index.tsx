@@ -3,7 +3,7 @@ import { Icon } from '../../shared/ui/Icon';
 import { ThemeSwitcher, type ThemeChoice } from '../theme';
 import styles from './navigation.module.css';
 
-export function Navigation({ choice, onThemeChange }: { choice: ThemeChoice; onThemeChange: (choice: ThemeChoice) => void }) {
+export function Navigation({ resolved, onThemeChange }: { resolved: Exclude<ThemeChoice, 'system'>; onThemeChange: (choice: ThemeChoice) => void }) {
   return <>
     <div className={styles.announcement}><span>Opening soon in Helsinki</span><a href="#waitlist">Join the waitlist <Icon name="diagonal" /></a></div>
     <header className={styles.bar}>
@@ -11,7 +11,7 @@ export function Navigation({ choice, onThemeChange }: { choice: ThemeChoice; onT
         <span><Icon name="spark" /></span>{brand.name}
       </a>
       <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#faq">FAQ</a></nav>
-      <div className={styles.themeControl}><ThemeSwitcher choice={choice} onChange={onThemeChange} /></div>
+      <div className={styles.themeControl}><ThemeSwitcher resolved={resolved} onChange={onThemeChange} /></div>
     </header>
   </>;
 }

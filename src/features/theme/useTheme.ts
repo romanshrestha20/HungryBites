@@ -6,9 +6,9 @@ const storageKey = 'hungry-bites-theme';
 function readChoice(): ThemeChoice {
   try {
     const saved = localStorage.getItem(storageKey);
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'light';
+    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
   } catch {
-    return 'light';
+    return 'system';
   }
 }
 
@@ -32,5 +32,5 @@ export function useTheme() {
     try { localStorage.setItem(storageKey, choice); } catch { /* Theme remains available for this visit. */ }
   }, [choice, resolved]);
 
-  return { choice, setChoice };
+  return { choice, resolved, setChoice };
 }

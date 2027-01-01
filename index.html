@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-theme-choice="light">
+<html lang="en" data-theme="light" data-theme-choice="system">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,7 +8,7 @@
   <title>Hungry Bites — Opening soon in Helsinki</title>
   <script>
     (() => {
-      let choice = 'light';
+      let choice = 'system';
       try {
         const saved = localStorage.getItem('hungry-bites-theme');
         if (saved === 'light' || saved === 'dark' || saved === 'system') choice = saved;

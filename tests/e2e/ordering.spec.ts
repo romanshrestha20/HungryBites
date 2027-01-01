@@ -63,23 +63,30 @@ test('waitlist validates locally and clearly reports the unconfigured prototype'
   expect(externalRequests).toEqual([]);
 });
 
-test('theme choices persist and system mode follows the OS', async ({ page }) => {
+test('icon theme toggle follows system until overridden and persists the selection', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  const light = page.getByRole('button', { name: 'Light theme' });
-  const dark = page.getByRole('button', { name: 'Dark theme' });
-  const system = page.getByRole('button', { name: 'System theme' });
+  const light = page.getByRole('button', { name: 'Use light theme' });
+  const dark = page.getByRole('button', { name: 'Use dark theme' });
+  await expect(page.getByRole('group', { name: 'Colour theme' }).getByRole('button')).toHaveCount(2);
+  await expect(page.getByRole('combobox', { name: 'Colour theme' })).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-theme-choice', 'system');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await light.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await dark.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('hungry-bites-theme'))).toBe('dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(dark).toHaveAttribute('aria-pressed', 'true');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await system.click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-theme-choice', 'dark');
 });
 
 test('FAQ, prototypes and light theme pass accessibility checks with reduced motion', async ({ page }) => {
@@ -91,7 +98,7 @@ test('FAQ, prototypes and light theme pass accessibility checks with reduced mot
   expect(await page.locator('#faq summary').first().evaluate((summary) => (summary.parentElement as HTMLDetailsElement).open)).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(results.violations).toEqual([]);
-  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
   await expect.poll(() => page.evaluate(() => document.getAnimations().every((animation) => animation.playState === 'finished'))).toBe(true);
   const darkResults = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(darkResults.violations).toEqual([]);
