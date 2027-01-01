@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const tokensCss = readFileSync('src/styles/tokens.css', 'utf8');
 const themeCss = readFileSync('src/styles/themes.css', 'utf8');
+const waitlistCss = readFileSync('src/features/waitlist/waitlist.module.css', 'utf8');
 
 function properties(css: string, selector: string) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -23,6 +24,13 @@ function luminance(hex: string) {
 function contrast(foreground: string, background: string) {
   const values = [luminance(foreground), luminance(background)];
   return (Math.max(...values) + .05) / (Math.min(...values) + .05);
+}
+
+function blend(hex: string, overlay: string, alpha: number) {
+  const foreground = hex.slice(1).match(/.{2}/g)?.map((pair) => Number.parseInt(pair, 16));
+  const background = overlay.slice(1).match(/.{2}/g)?.map((pair) => Number.parseInt(pair, 16));
+  if (!foreground || !background) throw new Error('Invalid blend colors');
+  return `#${foreground.map((value, index) => Math.round(value * (1 - alpha) + background[index] * alpha).toString(16).padStart(2, '0')).join('')}`;
 }
 
 const light = properties(tokensCss, ':root');
@@ -56,4 +64,13 @@ it('defines the requested palette and theme gradients', () => {
   expect(contrast('#1e1b18', '#f59e42')).toBeGreaterThanOrEqual(4.5);
   expect(contrast('#1e1b18', '#ff7948')).toBeGreaterThanOrEqual(4.5);
   expect(contrast('#9f3518', '#ffe4cc')).toBeGreaterThanOrEqual(4.5);
+});
+
+it('keeps waitlist copy at WCAG AA contrast over the orange gradient', () => {
+  const overlay = /background:linear-gradient\(rgba\(23,24,28,([\d.]+)\),rgba\(23,24,28,[\d.]+\)\),var\(--cta-gradient\)/.exec(waitlistCss);
+  expect(overlay).not.toBeNull();
+  expect(waitlistCss).toContain('color:#fff');
+  for (const endpoint of ['#e85d2a', '#f59e42']) {
+    expect(contrast('#ffffff', blend(endpoint, '#17181c', Number(overlay?.[1]))), endpoint).toBeGreaterThanOrEqual(4.5);
+  }
 });
