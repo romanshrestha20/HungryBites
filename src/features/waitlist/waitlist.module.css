@@ -1,4 +1,4 @@
-.section { padding-block:clamp(3.2rem,8vw,8rem); background:linear-gradient(rgba(23,24,28,.42),rgba(23,24,28,.42)),var(--cta-gradient); color:#fff; }
+.section { padding-block:clamp(3.2rem,8vw,8rem); background:linear-gradient(rgba(23,24,28,.5),rgba(23,24,28,.5)),var(--cta-gradient); color:#fff; }
 .layout { display:grid; grid-template-columns:1fr minmax(18rem,.85fr); gap:clamp(2rem,7vw,7rem); align-items:end; }
 .copy :global(.kicker) { color:#fff; }
 .copy h2 { max-width:10ch; font-size:clamp(3rem,7vw,7rem); }

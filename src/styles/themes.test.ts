@@ -70,7 +70,7 @@ it('keeps waitlist copy at WCAG AA contrast over the orange gradient', () => {
   const overlay = /background:linear-gradient\(rgba\(23,24,28,([\d.]+)\),rgba\(23,24,28,[\d.]+\)\),var\(--cta-gradient\)/.exec(waitlistCss);
   expect(overlay).not.toBeNull();
   expect(waitlistCss).toContain('color:#fff');
-  for (const endpoint of ['#e85d2a', '#f59e42']) {
+  for (const endpoint of ['#e85d2a', '#f59e42', '#ff7948', '#ffb65c']) {
     expect(contrast('#ffffff', blend(endpoint, '#17181c', Number(overlay?.[1]))), endpoint).toBeGreaterThanOrEqual(4.5);
   }
 });
