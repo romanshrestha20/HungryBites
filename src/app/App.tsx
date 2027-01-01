@@ -36,7 +36,7 @@ export function App() {
   const { resolved, setChoice } = useTheme();
   usePageMotion(root, reduced);
   const oil = findProduct('chilly-oil');
-  const selectSignature = (product: Product) => {
+  const selectMenuProduct = (product: Product) => {
     setMenuCategory('All');
     setSelected(product);
   };
@@ -46,13 +46,13 @@ export function App() {
     <Navigation resolved={resolved} onThemeChange={setChoice} />
     <main ref={root} id="main" tabIndex={-1}>
       <Hero photo={heroPhoto} />
-      <FeaturedProducts products={signatures} onSelect={selectSignature} />
+      <FeaturedProducts products={signatures} onSelect={selectMenuProduct} />
       <HowItWorks />
       <ErrorBoundary fallback={<FunctionalError />}>
         <Menu products={orderableCatalog} categories={orderableCategories} category={menuCategory} onCategoryChange={setMenuCategory} selected={selected} onSelect={setSelected} reducedMotion={reduced} />
       </ErrorBoundary>
       <Kitchen />
-      <Pantry price={oil?.price ?? null} />
+      <Pantry price={oil?.price ?? null} onSelect={oil ? () => selectMenuProduct(oil) : undefined} />
       <Delivery />
       <Faq />
       <Waitlist />

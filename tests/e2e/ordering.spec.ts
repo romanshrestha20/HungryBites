@@ -90,6 +90,7 @@ test('menu filtering stays synchronized and rows remain visible during rapid cha
 });
 
 test('scroll chrome and menu preview stay anchored without covering the page', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-motion-ready', 'true');
@@ -98,13 +99,18 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(() => page.locator('header').evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
   await page.locator('#waitlist').scrollIntoViewIfNeeded();
-  const waitlistCopy = page.locator('#waitlist .description');
+  const waitlistCopy = page.getByText('Get an update when Hungry Bites is ready to open.');
   await expect(waitlistCopy).toBeVisible();
   await expect(waitlistCopy).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(page.locator('label[for="waitlist-email"]')).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(page.locator('#waitlist .notice')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByText('Email address', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByText('Prototype form. It validates in your browser and does not save or send email addresses.')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-viewport.png'), animations: 'disabled' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  await page.locator('#story').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Use light theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: testInfo.outputPath('desktop-full.png'), fullPage: true, animations: 'disabled' });
 
