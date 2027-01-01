@@ -14,3 +14,7 @@ Activate when a change needs an independent acceptance/regression plan, browser 
 
 ## Handoff and gate
 List exact commands, environment, outcomes, failures, skipped checks and reasons, plus criteria still unverified. Never call a defect fixed without observing corrected behavior. No production mutation.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Verify the highest-risk responsive UI paths, supported themes, real controls and reduced-motion/fallback states where applicable; report unverified conditions.

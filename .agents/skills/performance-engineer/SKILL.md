@@ -15,3 +15,7 @@ Activate when a change affects bundle, image, scrolling, animation, canvas, or r
 
 ## Handoff and gate
 Record build, browser/device, viewport, settings, before/after evidence, and remaining limits. Do not relax targets or remove accessible fallback without owner approval.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Prioritize actual loading and interaction performance and image quality; measure before adding or escalating decorative rendering.

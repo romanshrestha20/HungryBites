@@ -6,6 +6,8 @@ P1 is accepted. Implement P2 only. Read `AGENTS.md`, `PLAN.md`, `progress.md` an
 
 ## Visual direction
 
+Apply the [permanent design quality standard](docs/design-quality-standard.md) and its agent skill; prioritize image quality, reliable interactions and accessible fallback before motion complexity.
+
 - Modern Kathmandu 2.0 with bright and dark themes and restrained gradients.
 - Bricolage Grotesque for headings; DM Sans for body and interface text.
 - Realistic food photography with verified provenance and honest dish mapping.
