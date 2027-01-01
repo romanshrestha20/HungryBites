@@ -28,6 +28,5 @@ img { display:block; max-width:100%; }
   html { scroll-padding-bottom:calc(var(--dock-size) + env(safe-area-inset-bottom) + .75rem); }
   body { padding-bottom:calc(var(--dock-size) + env(safe-area-inset-bottom)); }
 }
-.themeSelect { min-height:var(--target); border:1px solid var(--border-strong); border-radius:var(--pill); background:var(--surface); padding:.3rem .6rem; font-size:.78rem; font-weight:var(--weight-navigation); transition:background-color var(--slow) var(--ease),color var(--slow) var(--ease),border-color var(--slow) var(--ease); }
 .textLink { color:var(--link); text-decoration:underline; text-underline-offset:.18em; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }

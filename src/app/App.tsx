@@ -14,7 +14,6 @@ import { Waitlist } from '../features/waitlist';
 import { useTheme } from '../features/theme';
 import { useMedia, usePageMotion } from '../motion/useMotion';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
-import { experience } from '../config/experience.config';
 
 const orderableCatalog = catalog.filter((product) => product.price !== null);
 const orderableCategories = categories.filter((category) => orderableCatalog.some((product) => product.category === category));
@@ -32,22 +31,25 @@ function FunctionalError() {
 export function App() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
-  const compact = useMedia(`(max-width: ${experience.compactWidth}px)`);
-  const [imageReady, setImageReady] = useState(!heroPhoto);
   const [selected, setSelected] = useState<Product>(firstProduct);
+  const [menuCategory, setMenuCategory] = useState('All');
   const { resolved, setChoice } = useTheme();
-  usePageMotion(root, reduced, compact, imageReady);
+  usePageMotion(root, reduced);
   const oil = findProduct('chilly-oil');
+  const selectSignature = (product: Product) => {
+    setMenuCategory('All');
+    setSelected(product);
+  };
 
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <Navigation resolved={resolved} onThemeChange={setChoice} />
     <main ref={root} id="main" tabIndex={-1}>
-      <Hero photo={heroPhoto} onImageSettled={() => setImageReady(true)} />
-      <FeaturedProducts products={signatures} onSelect={setSelected} />
+      <Hero photo={heroPhoto} />
+      <FeaturedProducts products={signatures} onSelect={selectSignature} />
       <HowItWorks />
       <ErrorBoundary fallback={<FunctionalError />}>
-        <Menu products={orderableCatalog} categories={orderableCategories} selected={selected} onSelect={setSelected} />
+        <Menu products={orderableCatalog} categories={orderableCategories} category={menuCategory} onCategoryChange={setMenuCategory} selected={selected} onSelect={setSelected} reducedMotion={reduced} />
       </ErrorBoundary>
       <Kitchen />
       <Pantry price={oil?.price ?? null} />

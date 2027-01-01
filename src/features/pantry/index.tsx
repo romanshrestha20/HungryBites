@@ -8,12 +8,12 @@ import styles from './pantry.module.css';
 
 export function Pantry({ price }: { price: number | null }) {
   return <section id="pantry" data-surface="day" className={styles.pantry} aria-labelledby="craft-title">
-    <div className={`wrap ${styles.grid}`}>
-      <figure className={styles.photo}>
-        <Photo sizes="(max-width: 740px) 90vw, 40vw" />
+    <div className={`wrap ${styles.grid}`} data-motion-group>
+      <figure className={styles.photo} data-motion-parallax data-motion-item>
+        <Photo className={styles.parallaxImage} sizes="(max-width: 740px) 90vw, 40vw" />
         <figcaption>Product photograph coming soon</figcaption>
       </figure>
-      <div className={styles.content}>
+      <div className={styles.content} data-motion-item>
         <p className="kicker"><Icon name="spark" /> From the pantry</p>
         <SectionHeading id="craft-title" title="Chilly Oil" />
         <p className="muted">A pantry favourite on the menu preview. Ingredient details and a product photograph are still to come.</p>

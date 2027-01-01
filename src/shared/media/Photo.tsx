@@ -19,7 +19,7 @@ export function Photo({ asset, sizes, priority = false, onSettled, className = '
   className?: string;
 }) {
   const [failedSource, setFailedSource] = useState<string>();
-  if (!asset || asset.src === failedSource) return <div className={`${styles.placeholder} ${className}`}>
+  if (!asset || asset.src === failedSource) return <div data-photo-placeholder className={`${styles.placeholder} ${className}`}>
     <Icon name="spark" /><span>Photo unavailable</span>
   </div>;
 

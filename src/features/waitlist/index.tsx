@@ -32,13 +32,13 @@ export function Waitlist({ adapter = prototypeWaitlistAdapter }: { adapter?: Wai
   }
 
   return <section className={styles.section} id="waitlist" aria-labelledby="waitlist-title">
-    <div className={`wrap ${styles.layout}`}>
-      <div className={styles.copy}>
+    <div className={`wrap ${styles.layout}`} data-motion-group>
+      <div className={styles.copy} data-motion-item>
         <p className="kicker">Opening soon · Helsinki</p>
         <SectionHeading id="waitlist-title" title="Be first to hear." label="A little Kathmandu, coming your way" />
         <p className={styles.description}>Get an update when Hungry Bites is ready to open.</p>
       </div>
-      <form className={styles.form} onSubmit={(event) => void submit(event)}>
+      <form className={styles.form} data-motion-item onSubmit={(event) => void submit(event)}>
         <label htmlFor="waitlist-email">Email address</label>
         <div className={styles.field}>
           <input id="waitlist-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />

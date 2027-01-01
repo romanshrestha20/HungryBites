@@ -33,3 +33,46 @@ test('a failed hero photo leaves the menu and waitlist actions available', async
   await hero.getByRole('link', { name: 'Explore menu' }).click();
   await expect(page).toHaveURL(/#menu$/);
 });
+
+test('Lenis and ScrollTrigger initialize at mobile and desktop widths with static reduced-motion fallback', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('data-motion-ready', 'true');
+    await expect.poll(() => root.evaluate((element) => element.classList.contains('lenis'))).toBe(true);
+    await page.mouse.move(width / 2, 400);
+    await page.mouse.wheel(0, 550);
+    await expect.poll(() => root.evaluate((element) => element.classList.contains('lenis-smooth'))).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(450);
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-motion-ready', 'true');
+  await expect.poll(() => page.locator('html').evaluate((element) => element.classList.contains('lenis'))).toBe(false);
+  await expect(page.getByRole('heading', { name: 'Big flavours. Kathmandu soul.' })).toBeVisible();
+});
+
+test('Lenis handles a touch swipe in a mobile Chromium context', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'no-preference',
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4173/');
+    await expect(page.locator('html')).toHaveAttribute('data-motion-ready', 'true');
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 190, y: 760 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 190, y: 260 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  } finally {
+    await context.close();
+  }
+});

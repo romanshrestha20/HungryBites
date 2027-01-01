@@ -5,8 +5,8 @@ import styles from './navigation.module.css';
 
 export function Navigation({ resolved, onThemeChange }: { resolved: Exclude<ThemeChoice, 'system'>; onThemeChange: (choice: ThemeChoice) => void }) {
   return <>
-    <div className={styles.announcement}><span>Opening soon in Helsinki</span><a href="#waitlist">Join the waitlist <Icon name="diagonal" /></a></div>
-    <header className={styles.bar}>
+    <div className={styles.announcement} data-scroll-chrome><span>Opening soon in Helsinki</span><a href="#waitlist">Join the waitlist <Icon name="diagonal" /></a></div>
+    <header className={styles.bar} data-scroll-chrome>
       <a className={styles.brand} href="#top" aria-label={`${brand.name} home`}>
         <span><Icon name="spark" /></span>{brand.name}
       </a>
@@ -17,7 +17,7 @@ export function Navigation({ resolved, onThemeChange }: { resolved: Exclude<Them
 }
 
 export function MobileWaitlistBar() {
-  return <aside className={styles.dock} aria-label="Join the waitlist">
+  return <aside className={styles.dock} data-scroll-chrome aria-label="Join the waitlist">
     <a className={styles.mobileCta} href="#waitlist">Join the waitlist <Icon name="diagonal" /></a>
   </aside>;
 }

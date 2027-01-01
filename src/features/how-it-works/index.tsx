@@ -12,10 +12,13 @@ export function HowItWorks() {
   return <section data-surface="day" className={styles.stepsSection} aria-labelledby="steps-title">
     <div className="wrap">
       <SectionHeading id="steps-title" title="How it works" />
-      <ol className={styles.steps}>{steps.map((step) => <li key={step.title}>
-        <Icon name={step.icon} />
-        <div><h3>{step.title}</h3><p className="muted">{step.detail}</p></div>
-      </li>)}</ol>
+      <ol className={styles.steps} data-motion-group>
+        {steps.map((step, index) => <li key={step.title} data-motion-item>
+          {index === 0 && <span className={styles.connector} data-motion-connector aria-hidden="true" />}
+          <Icon name={step.icon} />
+          <div><h3>{step.title}</h3><p className="muted">{step.detail}</p></div>
+        </li>)}
+      </ol>
     </div>
   </section>;
 }

@@ -14,6 +14,19 @@ test('pre-launch page shows the exact menu and keeps order controls inactive', a
   const menu = page.getByRole('region', { name: 'A taste of Kathmandu' });
   const items = menu.getByRole('list', { name: 'Menu items' });
   await expect(items.getByRole('listitem')).toHaveCount(13);
+  await menu.getByRole('button', { name: 'Sweet & Pantry', exact: true }).click();
+  await expect(items.getByRole('listitem')).toHaveCount(2);
+  await expect(menu.getByRole('heading', { name: 'Yomari (2 pcs.)' })).toBeVisible();
+  await expect(items.getByRole('listitem').filter({ hasText: 'Yomari (2 pcs.)' }).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
+  await menu.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(menu.getByRole('heading', { name: 'Yomari (2 pcs.)' })).toBeVisible();
+  await menu.getByRole('button', { name: 'Vegetarian', exact: true }).click();
+  await expect(items.getByRole('listitem')).toHaveCount(2);
+  await expect(items).toContainText('Veg. Momo');
+  await expect(items).toContainText('Veg. Fried Rice');
+  await expect(menu.getByRole('heading', { name: 'Veg. Momo' })).toBeVisible();
+  await menu.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(items.getByRole('listitem')).toHaveCount(13);
   for (const [name, price] of [
     ['Chicken Momo', '€7.00'], ['Veg. Momo', '€6.00'], ['Veg. Fried Rice', '€6.00'], ['Chicken Choila', '€7.00'],
     ['Soyabean Choila', '€6.00'], ['Alu Sadeko', '€4.00'], ['Wai Wai Sadeko', '€1.50'], ['Chatpate', '€4.50'],
@@ -33,14 +46,19 @@ test('pre-launch page shows the exact menu and keeps order controls inactive', a
 test('four street favourites lead to the menu and use only mapped photography', async ({ page }) => {
   await page.goto('/');
   const signatures = page.getByRole('region', { name: 'Street favourites' });
+  const menu = page.getByRole('region', { name: 'A taste of Kathmandu' });
   await expect(signatures.getByRole('listitem')).toHaveCount(4);
   await expect(signatures.getByAltText(/Steamed Nepali momos/i)).toBeVisible();
   await expect(signatures.getByText('Photo unavailable')).toHaveCount(3);
+  await menu.getByRole('button', { name: 'Street Crunch', exact: true }).click();
+  await expect(menu.getByRole('heading', { name: 'Chatpate' })).toBeVisible();
   await signatures.getByRole('link', { name: 'Explore dish' }).first().click();
   await expect(page).toHaveURL(/#menu-item-chicken-momo$/);
-  await expect(page.getByRole('region', { name: 'A taste of Kathmandu' }).getByRole('heading', { name: 'Chicken Momo' })).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(menu.getByRole('heading', { name: 'Chicken Momo' })).toBeVisible();
+  await expect(menu.getByRole('listitem').filter({ hasText: 'Chicken Momo' }).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
   await signatures.getByRole('link', { name: 'Explore dish' }).nth(2).click();
-  await expect(page.getByRole('region', { name: 'A taste of Kathmandu' }).getByRole('heading', { name: 'Chatpate' })).toBeVisible();
+  await expect(menu.getByRole('heading', { name: 'Chatpate' })).toBeVisible();
   await expect(page.getByText('Options: Dry or Wet')).toBeVisible();
 });
 

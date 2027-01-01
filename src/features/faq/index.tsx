@@ -13,6 +13,6 @@ const questions = [
 export function Faq() {
   return <section className={styles.section} id="faq" data-surface="day" aria-labelledby="faq-title"><div className={`wrap ${styles.grid}`}>
     <SectionHeading id="faq-title" title="Good to know" label="Frequently asked questions" />
-    <div>{questions.map(({ question, answer }) => <Disclosure key={question} title={question}>{answer}</Disclosure>)}</div>
+    <div data-motion-group>{questions.map(({ question, answer }) => <Disclosure key={question} title={question} motionItem>{answer}</Disclosure>)}</div>
   </div></section>;
 }

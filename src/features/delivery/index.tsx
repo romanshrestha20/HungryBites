@@ -9,8 +9,8 @@ export function Delivery() {
       <SectionHeading id="delivery-title" title="Delivery & pickup" label="Helsinki" >
         <p>Opening details are still being confirmed. We will publish delivery and pickup information before service begins.</p>
       </SectionHeading>
-      <div className={styles.grid}>
-        <div><h3><Icon name="pin" /> Planned delivery areas</h3>
+      <div className={styles.grid} data-motion-group>
+        <div data-motion-item><h3><Icon name="pin" /> Planned delivery areas</h3>
           <ul>{business.deliveryZones.map((area) => <li key={area}>{area}</li>)}</ul>
           <p>Planned areas only · coverage is not yet confirmed.</p>
           <dl>
@@ -18,7 +18,7 @@ export function Delivery() {
             <div><dt>Minimum order</dt><dd>{business.minimumOrder ?? 'To be confirmed'}</dd></div>
           </dl>
         </div>
-        <div><h3><Icon name="bag" /> Pickup</h3>
+        <div data-motion-item><h3><Icon name="bag" /> Pickup</h3>
           <dl>
             <div><dt>Pickup address</dt><dd>{business.pickupAddress ?? 'To be confirmed'}</dd></div>
             <div><dt>Hours</dt><dd>{business.operatingHours ?? 'To be confirmed'}</dd></div>

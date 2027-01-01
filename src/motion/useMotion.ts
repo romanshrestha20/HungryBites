@@ -1,5 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
+
+type MotionRuntime = {
+  gsap: typeof import('gsap').gsap;
+  ScrollTrigger: typeof import('gsap/ScrollTrigger').ScrollTrigger;
+  Lenis: typeof import('lenis').default;
+};
+
+let motionRuntime: Promise<MotionRuntime> | undefined;
+
+export function loadMotionRuntime() {
+  motionRuntime ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]).then(([gsapModule, scrollModule, lenisModule]) => {
+    const gsap = gsapModule.gsap;
+    const ScrollTrigger = scrollModule.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+    return { gsap, ScrollTrigger, Lenis: lenisModule.default };
+  });
+  return motionRuntime;
+}
 
 export function useMedia(query: string) {
   const [matches, setMatches] = useState(() => matchMedia(query).matches);
@@ -13,96 +31,141 @@ export function useMedia(query: string) {
   return matches;
 }
 
-export type Stage = { id: string; left: number; top: number; width: number; height: number; progress: number };
-
-export function useStages(root: RefObject<HTMLElement | null>, compact: boolean) {
-  const [active, setActive] = useState<string>();
-  const geometry = useRef<Stage | null>(null);
-  const surface = useRef<HTMLDivElement>(null);
+export function usePageMotion(root: RefObject<HTMLElement | null>, reduced: boolean) {
   useEffect(() => {
     const element = root.current;
-    const overlay = surface.current;
-    if (!element || !overlay) return;
-    let frame = 0;
-    let previous: string | undefined;
-    function update() {
-      frame = 0;
-      if (!element || !overlay) return;
-      const windowHeight = window.innerHeight;
-      let best = 0;
-      let next: Stage | null = null;
-      for (const anchor of element.querySelectorAll<HTMLElement>('[data-scene-anchor]')) {
-        const { top, bottom, left, width, height } = anchor.getBoundingClientRect();
-        const id = anchor.dataset.sceneAnchor;
-        const intersection = Math.min(bottom, windowHeight) - Math.max(top, 0);
-        if (!id || intersection <= 0) continue;
-        const score = intersection / Math.min(height, windowHeight);
-        if (score <= best) continue;
-        best = score;
-        const hero = id === 'steam';
-        const mobileH = Math.min(height * .53, 420);
-        next = {
-          id, left: left + (hero && !compact ? width * .43 : 0),
-          top: top + (hero ? compact ? 64 : 30 : 0),
-          width: width * (hero && !compact ? .57 : 1),
-          height: hero ? compact ? mobileH : height - 60 : height,
-          progress: Math.max(0, Math.min(1, (windowHeight - top) / (windowHeight + height))),
-        };
-      }
-      geometry.current = next;
-      overlay.style.visibility = next ? 'visible' : 'hidden';
-      if (next) {
-        overlay.style.transform = `translate3d(${next.left}px,${next.top}px,0)`;
-        overlay.style.width = `${next.width}px`;
-        overlay.style.height = `${next.height}px`;
-      }
-      const id = next?.id;
-      if (id !== previous) {
-        previous = id;
-        setActive(id);
-      }
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(element);
-    for (const anchor of element.querySelectorAll('[data-scene-anchor]')) observer.observe(anchor);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    update();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [root, compact]);
-  return { active, geometry, surface };
-}
-
-export function usePageMotion(root: RefObject<HTMLElement | null>, reduced: boolean, compact: boolean, imageReady: boolean) {
-  useEffect(() => {
-    if (reduced || compact || !imageReady) return;
+    if (reduced || !element) return;
     let alive = true;
     let dispose: (() => void) | undefined;
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]).then(([{ gsap }, { ScrollTrigger }, { default: Lenis }]) => {
-      if (!alive || !root.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ autoRaf: false, smoothWheel: true, prevent: (node) => node instanceof HTMLDialogElement });
+    void loadMotionRuntime().then(({ gsap, ScrollTrigger, Lenis }) => {
+      if (!alive) return;
+      const lenis = new Lenis({
+        autoRaf: false,
+        smoothWheel: true,
+        syncTouch: true,
+        syncTouchLerp: 0.075,
+        anchors: true,
+        prevent: (node) => node instanceof HTMLDialogElement,
+      });
+      const updateScroll = () => ScrollTrigger.update();
       const tick = (time: number) => lenis.raf(time * 1000);
-      lenis.on('scroll', ScrollTrigger.update);
+      lenis.on('scroll', updateScroll);
       gsap.ticker.add(tick);
-      const context = gsap.context(() => {
-        gsap.from('[data-hero-reveal]', { y: 12, opacity: .8, duration: .65, ease: 'power2.out', clearProps: 'all' });
-        gsap.utils.toArray<HTMLElement>('section:not(#top) h2').forEach((heading) => {
-          gsap.from(heading, { y: 14, opacity: .82, duration: .6, clearProps: 'all', scrollTrigger: { trigger: heading, start: 'top 88%', once: true } });
+      const documentRoot = document.documentElement;
+      documentRoot.dataset.motionReady = 'true';
+      let context: ReturnType<typeof gsap.context> | undefined;
+      let resizeObserver: ResizeObserver | undefined;
+      let refreshFrame: number | undefined;
+      const refreshAfterLayout = () => {
+        if (!alive || refreshFrame !== undefined) return;
+        refreshFrame = requestAnimationFrame(() => {
+          refreshFrame = undefined;
+          if (alive) ScrollTrigger.refresh();
         });
-      }, root.current);
-      dispose = () => {
-        context.revert();
-        gsap.ticker.remove(tick);
-        lenis.destroy();
       };
-    }).catch(() => { /* The page retains native scrolling and visible content. */ });
+      try {
+        context = gsap.context(() => {
+        const hero = element.querySelector<HTMLElement>('#top');
+        const heroTitle = hero?.querySelector<HTMLElement>('[data-motion-heading]');
+        const heroCopy = hero?.querySelectorAll<HTMLElement>('[data-hero-item]');
+        const heroImage = hero?.querySelector<HTMLElement>('[data-motion-parallax] img, [data-motion-parallax] [data-photo-placeholder]');
+
+        if (heroTitle) {
+          gsap.fromTo(heroTitle,
+            { y: 12 },
+            { y: 0, duration: .68, ease: 'power3.out' },
+          );
+        }
+        if (heroCopy?.length) {
+          gsap.fromTo(heroCopy,
+            { y: 14 },
+            { y: 0, duration: .48, stagger: .07, ease: 'power2.out', delay: .22 },
+          );
+        }
+        if (heroImage) {
+          gsap.fromTo(heroImage,
+            { scale: 1.06 },
+            { scale: 1, duration: .9, ease: 'power2.out' },
+          );
+        }
+
+        element.querySelectorAll<HTMLElement>('[data-motion-heading]').forEach((heading) => {
+          if (heading === heroTitle) return;
+          gsap.fromTo(heading,
+            { y: 14 },
+            {
+              y: 0, duration: .72, ease: 'power3.out',
+              scrollTrigger: { trigger: heading, start: 'top 82%', once: true },
+            },
+          );
+        });
+
+        element.querySelectorAll<HTMLElement>('[data-motion-group]').forEach((group) => {
+          const items = group.querySelectorAll<HTMLElement>(':scope > [data-motion-item]');
+          if (!items.length) return;
+          gsap.fromTo(items,
+            { y: 12 },
+            {
+              y: 0, duration: .52, stagger: .07, ease: 'power2.out',
+              scrollTrigger: { trigger: group, start: 'top 82%', once: true },
+            },
+          );
+        });
+
+        element.querySelectorAll<HTMLElement>('[data-motion-parallax]').forEach((frame) => {
+          const media = frame.querySelector<HTMLElement>('img, [data-photo-placeholder]');
+          if (!media) return;
+          gsap.fromTo(media,
+            { yPercent: 0 },
+            {
+              yPercent: -8, ease: 'none',
+              scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: .65 },
+            },
+          );
+        });
+
+        const connector = element.querySelector<HTMLElement>('[data-motion-connector]');
+        if (connector) {
+          gsap.fromTo(connector, { scaleX: 0 }, {
+            scaleX: 1, duration: .8, ease: 'power2.out',
+            scrollTrigger: { trigger: connector.parentElement, start: 'top 82%', once: true },
+          });
+        }
+
+        const footerWordmark = document.querySelector<HTMLElement>('[data-motion-footer]');
+        if (footerWordmark) {
+          gsap.fromTo(footerWordmark, { yPercent: 5 }, {
+            yPercent: -3, ease: 'none',
+            scrollTrigger: { trigger: footerWordmark.closest('footer'), start: 'top bottom', end: 'bottom bottom', scrub: .7 },
+          });
+        }
+        }, element);
+        if (typeof ResizeObserver !== 'undefined') {
+          resizeObserver = new ResizeObserver(refreshAfterLayout);
+          resizeObserver.observe(element);
+        }
+        void document.fonts?.ready.then(refreshAfterLayout);
+        ScrollTrigger.refresh();
+      } catch (error) {
+        context?.revert();
+        resizeObserver?.disconnect();
+        if (refreshFrame !== undefined) cancelAnimationFrame(refreshFrame);
+        gsap.ticker.remove(tick);
+        lenis.off('scroll', updateScroll);
+        lenis.destroy();
+        delete documentRoot.dataset.motionReady;
+        throw error;
+      }
+      dispose = () => {
+        context?.revert();
+        resizeObserver?.disconnect();
+        if (refreshFrame !== undefined) cancelAnimationFrame(refreshFrame);
+        gsap.ticker.remove(tick);
+        lenis.off('scroll', updateScroll);
+        lenis.destroy();
+        delete documentRoot.dataset.motionReady;
+      };
+    }).catch(() => { delete document.documentElement.dataset.motionReady; });
     return () => { alive = false; dispose?.(); };
-  }, [root, reduced, compact, imageReady]);
+  }, [root, reduced]);
 }

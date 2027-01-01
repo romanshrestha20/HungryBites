@@ -14,9 +14,9 @@ export function FeaturedProducts({ products, onSelect }: { products: readonly Pr
   return <section className={styles.section} data-surface="night" id="signatures" aria-labelledby="signature-title">
     <div className="wrap">
       <SectionHeading id="signature-title" label="Curated from the menu" title="Street favourites" />
-      <ul className={styles.grid}>{products.map((product) => {
+      <ul className={styles.grid} data-motion-group>{products.map((product) => {
         const asset = productPhoto(product.id);
-        return <li key={product.id}>
+        return <li key={product.id} data-motion-item>
           <figure className={styles.media}>
             <Photo asset={asset} sizes="(max-width: 600px) 50vw, 25vw" />
             {asset && <figcaption>Editorial photo</figcaption>}

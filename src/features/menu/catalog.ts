@@ -17,6 +17,7 @@ export type Product = z.infer<typeof product>;
 
 export const categories = ['Steam & Fire', 'Choila & Sadeko', 'Street Crunch', 'Sweet & Pantry', 'Culinary showcase'] as const;
 const [steam, choila, street, sweet, showcase] = categories;
+export const explicitlyVegetarianProductIds: ReadonlySet<string> = new Set(['veg-momo', 'veg-fried-rice']);
 export const recipeVerification = 'Descriptions and spice levels are editorial estimates pending kitchen verification.';
 
 const entries: (Omit<Product, 'available' | 'variants'> & Partial<Pick<Product, 'available' | 'variants'>>)[] = [
@@ -45,5 +46,7 @@ export const catalog = catalogSchema.parse(entries.map((item) => ({ ...item, ava
 const productsById = new Map(catalog.map((item) => [item.id, item]));
 export const findProduct = (id: string) => productsById.get(id);
 export function filterProducts(items: readonly Product[], category: string) {
-  return category === 'All' ? items : items.filter((item) => item.category === category);
+  if (category === 'All') return items;
+  if (category === 'Vegetarian') return items.filter((item) => explicitlyVegetarianProductIds.has(item.id));
+  return items.filter((item) => item.category === category);
 }

@@ -8,14 +8,14 @@ const story = {
 };
 export function Kitchen() {
   return <section data-surface="night" className={styles.section} id="story" aria-labelledby="kitchen-title">
-    <div className={`wrap ${styles.grid}`}>
-      <div className={styles.copy}>
+    <div className={`wrap ${styles.grid}`} data-motion-group>
+      <div className={styles.copy} data-motion-item>
         <p className="kicker">Our story</p>
-        <h2 id="kitchen-title">{story.title}</h2>
+        <h2 id="kitchen-title" data-motion-heading>{story.title}</h2>
         <p>{story.body}</p>
       </div>
-      <figure className={styles.figure}>
-        <div className={styles.image}><Photo asset={storyPhoto} sizes="(max-width: 740px) 90vw, 50vw" /></div>
+      <figure className={styles.figure} data-motion-item>
+        <div className={styles.image} data-motion-parallax><Photo asset={storyPhoto} className={styles.parallaxImage} sizes="(max-width: 740px) 90vw, 50vw" /></div>
         <figcaption>Editorial table photograph</figcaption>
       </figure>
     </div>
