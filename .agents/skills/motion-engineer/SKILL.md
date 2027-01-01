@@ -15,3 +15,7 @@ Activate for GSAP, ScrollTrigger, Lenis, animation timing, scroll synchronizatio
 
 ## Handoff and gate
 State the observed cause, changed lifecycle/behavior, checks and browser conditions, and remaining device limits. Do not use motion to conceal content or cross the P3 boundary into WebGL.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Prefer reliable native interaction and image quality over effect complexity; motion must never block the core experience.

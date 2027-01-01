@@ -14,3 +14,7 @@ Activate when a change affects setup, scope, architecture, acceptance, decisions
 
 ## Handoff and gate
 Summarize files reconciled and validation performed. Do not duplicate permanent engineering rules or claim unverified outcomes.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Apply the plain, specific, truthful content rules to user-facing text and verify claims, links and feature availability.

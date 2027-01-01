@@ -114,6 +114,8 @@ Example acceptance calculation: two Wet Chatpate (â‚¬9.00), one Dry Chatpate (â‚
 
 ### Architectural and quality requirements
 
+Apply the [permanent design quality standard](docs/design-quality-standard.md) to each affected UI slice and its review evidence. This complements existing acceptance criteria without authorizing P3 or changing milestone scope.
+
 | ID | Requirement | Acceptance evidence |
 |---|---|---|
 | HB-ARCH-01 | Hybrid feature-first architecture and explicit public APIs | File layout, dependency rules, cycle checks |

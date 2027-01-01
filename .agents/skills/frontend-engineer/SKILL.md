@@ -15,3 +15,7 @@ Activate for React, TypeScript, CSS, browser state, or feature UI implementation
 
 ## Handoff and gate
 Report changed behavior and files, actual checks, visual/runtime evidence, and remaining gaps. Preserve user changes and exact catalog values; do not activate cart, checkout, email transmission, or P3 work.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Implement the approved design with real interactions, reusable primitives, responsive states, accurate content and accessible progressive fallbacks. Avoid ornamental dependencies.

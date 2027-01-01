@@ -16,6 +16,8 @@ The existing cart domain and versioned migration remain preserved in the codebas
 
 ## Design and assets
 
+Follow the [permanent design quality standard](docs/design-quality-standard.md) for all new and changed interfaces. It preserves the approved Modern Kathmandu direction and existing milestone gates.
+
 Modern Kathmandu 2.0 uses the approved semantic palette and gradients in [design tokens](docs/design/design-tokens.md). Bricolage Grotesque leads headings and DM Sans handles body and interface text. Light is the default; visitors can choose light, dark or system appearance.
 
 Current storefront photographs are temporary editorial placeholders, not evidence of Hungry Bites products or operations. Replace them through the feature-owned photo configuration in `src/features/menu/photos.ts` and `src/features/kitchen/media.ts`. Image originals and private license records remain outside the public directory. See the [photography configuration](docs/experience/photographic-assets.md).

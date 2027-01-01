@@ -14,3 +14,7 @@ Activate when a new or materially changed screen, flow, section, or interaction 
 
 ## Handoff and gate
 Give the frontend engineer a compact flow/state inventory, layout and interaction rules, relevant tokens, and review criteria. Do not fabricate product facts or expand scope.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Define distinctive content-led composition, brand tokens, authentic assets, specific copy and responsive states. Use conventional app patterns when they serve the task.

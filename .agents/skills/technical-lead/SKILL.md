@@ -15,3 +15,7 @@ Activate for cross-feature work, milestone coordination, or conflicting speciali
 
 ## Handoff and gate
 Report scope, files/artifacts, evidence, remaining gaps, and next step. Never convert a plan into completion or pass an owner gate. Preserve the P3 owner authorization gate.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Include the design quality gate when coordinating UI slices; require evidence and preserve existing phase/owner approvals.

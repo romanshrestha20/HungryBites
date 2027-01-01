@@ -14,3 +14,7 @@ Activate for changed interaction semantics, navigation, dialogs, menu controls, 
 
 ## Handoff and gate
 Report reproducible findings with impact, location, evidence, and a concrete fix; separate verified results from untested conditions. Do not claim certification.
+
+## Design quality standard
+
+For UI-related work, read the root-relative `docs/design-quality-standard.md` and apply its relevant criteria. Apply the accessibility and interaction gates of the standard, especially keyboard, responsive obstruction, focus, contrast and motion fallbacks.

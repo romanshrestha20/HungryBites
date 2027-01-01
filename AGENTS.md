@@ -81,6 +81,10 @@ Start with one application. Keep module boundaries package-ready, but extract in
 - The mobile sticky waitlist CTA must respect safe-area insets, bottom padding and virtual keyboards. Avoid covering focused content, FAQ controls or waitlist fields. The dormant cart drawer retains its own focus and stacking rules for any future separately approved activation.
 - Keep conversion measurement privacy-conscious: document funnel event definitions and test behavior locally; do not install analytics, collect personal data or claim conversion uplift without separate authorization and real measurements.
 
+## Permanent design quality standard
+
+For all new and changed UI, design reviews and frontend acceptance, follow [the permanent design quality standard](docs/design-quality-standard.md). Use the repository's `design-quality-standard` skill and relevant specialist roles. Prioritize task reliability, accessible responsive behavior, authentic imagery and specific truthful copy over generic templates or decorative animation. Keep Modern Kathmandu 2.0 and photo-first pre-launch scope; keep P3 owner authorization and the approved 13-product catalog unchanged. This policy does not authorize unrelated redesign, new features, or a milestone transition.
+
 ## 5. Photography-first WebGL and motion
 
 - Retain Three.js, React Three Fiber and React Three Drei. Use them to enhance photographic presentation through textured planes, image composition, subtle depth and transitions. Do not generate procedural 3D food, sculpted dumplings or simulated food geometry in this release.
