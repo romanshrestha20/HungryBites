@@ -1,6 +1,6 @@
 # Scene development
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 1. Set a scene ID in the page chapter configuration and use it on a DOM region through `data-scene-anchor`.
 2. Implement a component using the engine’s `SceneProps`. Read the subject and ingredient as content identifiers. Keep world coordinates close to the origin and use the provided reduced-motion flag for frame-based movement.

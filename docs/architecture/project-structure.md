@@ -30,3 +30,5 @@ src/
 ```
 
 Early slices reuse the existing entry points for nav, hero, menu, pantry, delivery, cart, checkout and footer. Contact can remain a composition of configured footer and delivery details. Offer and review modules enter only when eligibility behavior and fixture tests have a consumer. The renderer begins with one hero composition. See [boundary contracts](module-boundaries.md) and HB-ARCH-01–06.
+
+The current accepted pre-launch tree has no `src/experience` implementation. The older procedural renderer and its app wrapper are retained only under `docs/archive/earlier-prototype/source/`; the `src/experience` module is reserved for the later photographic renderer.

@@ -1,6 +1,6 @@
 # Component interfaces
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 | Primitive | Interface and use |
 | --- | --- |

@@ -1,6 +1,6 @@
 # WebGL engine
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 The stage tracker measures each anchor and presents the most visible scene in one persistent Canvas. The engine is lazy-loaded after capability detection. Its scene definition includes a React component, a camera position and a look-at target. R3F and Three.js own the native render loop, declarative resources and context restoration.
 

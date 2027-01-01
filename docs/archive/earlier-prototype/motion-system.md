@@ -1,6 +1,6 @@
 # Motion
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 `usePageMotion` loads GSAP, ScrollTrigger and Lenis after the hero image settles on larger screens for visitors who allow motion. GSAP owns the hero entrance and chapter heading reveals. On desktop, Lenis uses the GSAP ticker so there is one scroll controller. Compact screens retain native scrolling. Native dialog content is excluded from Lenis. Cleanup reverts the GSAP context and releases listeners and the Lenis instance.
 

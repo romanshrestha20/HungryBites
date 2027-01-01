@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented, pending owner review. This decision supersedes P2 ordering behavior recorded in [decision 0002](0002-p2-storefront.md) for the active page. It does not erase the preserved cart domain or its migration.
+Accepted by the owner. This decision supersedes P2 ordering behavior recorded in [decision 0002](0002-p2-storefront.md) for the active page. It does not erase the preserved cart domain or its migration.
 
 ## Owner direction
 
@@ -16,13 +16,13 @@ The product is now a pre-launch promotional website rather than an active storef
 - The waitlist feature owns its form and a replaceable adapter contract. Its default adapter returns `not-configured`, saves nothing and sends no request. The UI states that signup was not recorded. No production service is configured.
 - Reviews and packaging/sustainability are absent from the composition until approved evidence exists. The optional promotion remains gated by publication approval and evidence.
 - The theme feature owns the visitor's light, dark or system choice. A small inline bootstrap applies the saved/resolved theme before the app starts, avoiding a light/dark flash.
-- Existing GSAP, ScrollTrigger and Lenis remain active where screen size and reduced-motion preferences allow. P2 mounts no WebGL canvas. P3 remains a separate owner gate.
+- Existing GSAP, ScrollTrigger and Lenis enhance the page when reduced-motion preferences allow. P2 mounts no WebGL canvas. P3 remains a separate owner gate.
 
 ## Content and photography
 
 The four signature dishes use canonical catalog values. Only mapped photos render. Chicken Choila, Chatpate and White Laphing use placeholders because the supplied subjects do not verify those exact product presentations. The hero uses the supplied jhol momo editorial photo and does not claim filling, portion or kitchen identity. The shared-table image is captioned as editorial context. Chilly Oil has a product-photo placeholder and uses its catalog price.
 
-All supplied originals and private license records remain outside the public directory in ignored local storage. Current responsive derivatives are temporary editorial placeholders under `public/images/storefront/`; replacements are configured by feature-owned descriptors. See the [photography configuration](../experience/photographic-assets.md).
+All supplied originals and private license records remain outside the public directory in ignored local storage. Current responsive derivatives are temporary editorial placeholders under `public/images/storefront/`; replacements are configured by feature-owned descriptors. See the [photography configuration](../../experience/photographic-assets.md).
 
 ## Verification
 
@@ -30,4 +30,4 @@ P2 was checked with typecheck, lint, unit/component tests, Playwright and produc
 
 ## Repository publication boundary
 
-The supplied GitHub repository was reported empty by the owner. The workspace began this P2 with P1 and the earlier storefront changes uncommitted together. The local `origin` URL is corrected to the supplied `.git` URL and a local P2 feature branch was created. GitHub could not be contacted because DNS resolution is unavailable in this environment. No push or publication occurred. The current mixed working tree is not an exact P1-only baseline, so it must not be mislabeled as that checkpoint.
+The remote repository currently has `p2/kathmandu-prelaunch` at `07f6d92` as its default branch. The local `main` branch still points to the initial bootstrap commit, and GitHub reports no remote `main` branch or open pull requests. P2.1 establishes the accepted P2 history on local `main`, adds CI and keeps remote updates fast-forward only. The current P2.5 changes remain a separate, verified working slice and are not represented as a historical P1 checkpoint.

@@ -1,6 +1,6 @@
 # Assets and attribution
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 Food imagery under `public/images/` was generated for this implementation. The images illustrate momos, Chicken Choila, Chatpate, White Laphing and Chilly Oil. The two momo derivatives support desktop and mobile layouts. They are illustrative product photography, pending replacement or approval by the business.
 

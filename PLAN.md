@@ -1,7 +1,7 @@
 # HUNGRY BITES | Development Plan
 
 **Concept:** From Himalayan Fire to Nordic Nights  
-**Status:** P1 accepted. Revised P2 pre-launch site is ready for owner review. P3 has not started.
+**Status:** P1 and P2 accepted. P2.1 baseline stabilization is in progress. P3 has not started.
 
 **Delivery model:** One responsive, frontend-only React and WebGL application, developed in small verified slices.  
 **Authority:** This document defines the canonical product scope, requirements, milestone acceptance criteria and approval gates. [AGENTS.md](AGENTS.md) defines permanent engineering rules. [README.md](README.md) defines onboarding and overview.
@@ -95,7 +95,7 @@ Proposed delivery zones: Kallio, Punavuori, Kamppi, Töölö, Pasila and Myyrmä
 | ID | Requirement | Acceptance evidence |
 |---|---|---|
 | HB-MENU-01 | Display all 13 supplied items, names and exact prices as a preview | Catalog assertion and UI test |
-| HB-MENU-02 | All and category filters with accessible item selection | Filter results and keyboard selection tests |
+| HB-MENU-02 | All and category filters with accessible item selection | Filter results, selected-row synchronization, signature-to-filter synchronization and keyboard selection tests |
 | HB-MENU-03 | Show Dry and Wet Chatpate options at €4.50 each | Both options are visible without active order controls |
 | HB-MENU-04 | Catalog data is independent of reusable menu presentation | Catalog row maps to the existing shared source of truth |
 | HB-CART-01 | Preserve existing add, remove and quantity domain behavior for future activation | Pure domain tests; controls are absent from the pre-launch page |
@@ -283,11 +283,11 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 ### P2: Accessible pre-launch website and reusable UI
 
-**Status:** Ready for owner review. The revised direction and scope are recorded in [decision 0003](docs/architecture/decisions/0003-p2-prelaunch.md) and [progress.md](progress.md).
+**Status:** Accepted. P2.1 is stabilizing the verified baseline on `main`; the revised direction and scope are recorded in [decision 0003](docs/architecture/decisions/0003-p2-prelaunch.md) and [progress.md](progress.md).
 
 - Apply the approved Modern Kathmandu 2.0 palette, Bricolage Grotesque headings and DM Sans interface/body text. Support light, dark and system themes with persistent selection, flash prevention, reduced-motion handling and tested contrast.
 - Build the responsive page in the storyboard order with opening-soon status, sticky navigation, photo hero, signatures, how-it-works, all 13 catalog items, story, Chilly Oil, optional approved offer, planned service details, FAQ, prototype waitlist and footer.
-- Keep product names, exact prices, categories and Chatpate options sourced from the canonical catalog. Signature links lead to matching preview entries. Do not mount bag or checkout controls.
+- Keep product names, exact prices, categories and Chatpate options sourced from the canonical catalog. Category filters keep the selected product visible; signature links restore the full list and select their matching preview entry. The Vegetarian filter includes only explicitly designated catalog IDs. Do not mount bag or checkout controls.
 - Implement a validated email field with a replaceable adapter. The default prototype adapter must not persist or transmit the address and must not report successful signup.
 - Show only verified/mapped photos. Use honest placeholders for unresolved dish mappings and editorial captions for stock context images. Keep preserved source originals outside the public directory and exclude them from source publication until rights review is complete.
 - Retain Lenis, GSAP and ScrollTrigger for reduced-motion-aware, responsive enhancement. Keep WebGL unmounted until P3.
@@ -296,7 +296,7 @@ Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, 
 
 **Acceptance criteria:** HB-ARCH-02, HB-A11Y-01, HB-A11Y-02, HB-RESP-01, HB-MENU-01 through HB-MENU-04 and HB-CONV-01 through HB-CONV-08. Verify both themes, menu accuracy, waitlist behavior, keyboard navigation, desktop/mobile layouts, no unintended overflow and no real email transmission. Retain the cart migration and confirm pre-existing saved data is untouched by this page.
 
-**Gate G2:** Stop for visual, architecture and content review. P3 is not authorized by P2 completion and requires a separate owner decision.
+**Gate G2:** P2 was accepted by the owner. P3 is not authorized by P2 completion and requires a separate owner decision.
 
 ### P3: Reusable WebGL image-rendering foundation
 
@@ -499,4 +499,4 @@ Final handover must include:
 
 ## 10. Immediate next action
 
-Review the revised pre-launch website and [P2 evidence](progress.md) at G2. Resolve the exact P1-only repository checkpoint and GitHub connectivity before preparing the first push. Do not begin P3 until the owner reviews P2 and explicitly authorizes it.
+Complete the P2.1 baseline stabilization, record local verification and commit the P2 baseline on `main`. Remote publication requires a normal fast-forward update only; do not force-push. Keep P3 stopped until the owner explicitly authorizes it.

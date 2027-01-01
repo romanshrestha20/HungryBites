@@ -1,6 +1,6 @@
 # Design system
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 The obsidian canvas, charcoal surfaces, parchment text and burnt saffron actions carry the same palette from the hero into the menu and order drawer. Bright saffron text uses a separate token for contrast. Fraunces supplies expressive display faces, DM Sans carries body copy, and JetBrains Mono marks metadata and prices.
 

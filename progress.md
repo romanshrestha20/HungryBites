@@ -1,5 +1,43 @@
 # Progress
 
+## P2.1 baseline stabilization
+
+- Audited local history, current `main`, topic branch and GitHub state before making changes. Local `main` began at `2f6c593`; the P2 topic was at `07f6d92` and matched `origin/p2/kathmandu-prelaunch`. GitHub reports the topic branch as the default, with no remote `main`, no open pull requests and no required status checks. P2.1 preserves the existing history and prepares a local fast-forward baseline on `main`.
+- Lifted selected product and menu category into App composition. A category change preserves the current dish when visible, otherwise chooses the first filtered item. A signature action restores All and selects its target. Regression coverage checks selected-row/detail agreement, signature navigation from a filtered list and the explicit Vegetarian subset.
+- Added `.github/workflows/ci.yml` for frozen pnpm installation, typecheck, lint, Vitest, Chromium Playwright and production build on `main` and P2 branches. The workflow has not yet run on GitHub because no remote `main` exists in the audited state.
+- Moved the unused procedural `SceneLayer`, scenes, generated food geometry, particles, tableware, stage hook and pointer hook to `docs/archive/earlier-prototype/source/`. Removed their active imports and excluded the archival snapshot from TypeScript and ESLint. Three.js, React Three Fiber and Drei remain pinned. The production build contains no Three.js/WebGL chunk and browser checks still find no Canvas.
+- Repaired broken links in active and archived docs. The Markdown link audit found zero broken repository links outside ignored private assets. `.p1-baseline`, `assets/photography/originals/` and `assets/photography/private/` are ignored and none are tracked.
+
+| P2.1 verification | Result |
+| --- | --- |
+| `pnpm install --offline --frozen-lockfile --strict-peer-dependencies` | Passed with pnpm 11.25.0; already up to date. |
+| `pnpm typecheck` | Passed. |
+| `pnpm lint` | Passed. |
+| `pnpm test` | 19 tests passed in 6 files. |
+| `pnpm test:e2e` | 18 Chromium tests passed, including menu category/selection and signature-link regressions, themes, reduced motion, emulated touch and seven responsive widths. |
+| `pnpm build` | Passed. Entry: 88.32 kB gzip; CSS: 6.34 kB gzip. Lenis, ScrollTrigger and GSAP are lazy chunks; no Three.js chunk is present. Existing Zod annotation-comment notices remain. |
+| CI workflow | Added and reviewed locally; a GitHub Actions run is pending the remote `main` branch update. |
+
+The saved-cart migration and storage behavior remain unchanged; browser coverage confirms a stored v1 bag remains untouched by the pre-launch page. All 13 products and prices, theme persistence, waitlist prototype and Modern Kathmandu 2.0 remain intact. P2.1 stops for owner review. P3 has not started.
+
+## P2.5 premium motion pass ready for owner review
+
+- Reused the installed Lenis and GSAP/ScrollTrigger packages through one lazy, shared motion runtime. Lenis now serves desktop and touch layouts, with ScrollTrigger synced from the GSAP ticker. Cleanup removes listeners, ticker callbacks, timelines and Lenis state. Reduced-motion mode skips the runtime and keeps static, visible content.
+- Added the hero mask, copy and CTA entrance, image settle and clipped photo parallax; once-only section heading and content reveals; a transform-driven category indicator and cross-faded featured preview; restrained signature image zoom, the how-it-works connector, story/pantry parallax, FAQ expansion and footer wordmark parallax. Motion targets transforms, opacity and clip-path, with the FAQ’s requested grid-row expansion. Existing theme transitions stay outside GSAP.
+- The dark-theme active filter initially failed axe because light text sat on the accent pill. Its text now uses the existing `--accent-foreground` token; no theme tokens, copy, section order, dependencies or WebGL effects changed.
+- Added a dedicated Vegetarian menu filter for Veg. Momo and Veg. Fried Rice, whose existing catalog names explicitly identify them. The All and existing category views still include the full menu; other products remain unclassified pending verified ingredient information.
+- Added unit coverage for preview cross-fade/reduced-motion behavior and browser coverage for Lenis initialization and wheel scrolling at 390 px and 1440 px, an emulated mobile touch swipe, plus static reduced-motion fallback.
+
+| P2.5 verification | Result |
+| --- | --- |
+| `pnpm typecheck` | Passed. |
+| `pnpm lint` | Passed. |
+| `pnpm test` | 19 tests passed in 6 files. |
+| `pnpm test:e2e` | 18 Chromium tests passed. Includes mobile/desktop Lenis wheel checks, an emulated mobile touch swipe, reduced-motion fallback, light/dark theme and axe checks, and responsive widths from 320 to 1920 px. |
+| `pnpm build` | Passed. GSAP, ScrollTrigger and Lenis are emitted as lazy chunks. Existing Zod annotation-comment notices remain. JS entry: 87.86 kB gzip; CSS: 6.08 kB gzip. |
+
+Playwright needed its pinned Chromium headless shell installed in the local browser cache and local-server permission for `127.0.0.1:4173`; neither changed project dependencies or tracked files. The browser suite caught and verified the dark-theme contrast fix. Automated browser checks covered layout, desktop/mobile wheel scrolling, and a mobile-emulated touch swipe; physical-device behavior remains unverified. P2.5 is ready for owner review. P3 has not started.
+
 ## P2 pre-launch website committed locally for owner review
 
 The owner revised the product scope to a pre-launch promotional website. The implementation follows Modern Kathmandu 2.0 and keeps order/checkout controls out of the active page while retaining the catalog, cart and P1 migration.

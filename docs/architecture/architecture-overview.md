@@ -15,7 +15,7 @@ The two pasted briefs are identical. The working directory is HungryBites. Git r
 | Build and quality | Strict TypeScript, Vite, ESLint boundary/cycle checks, Vitest/RTL and Chromium Playwright | Extend boundary rules to new public APIs. Reuse tests that protect stable behavior. Replace old scene-specific assertions and expand browser coverage. |
 | Assets and operating content | Five generated concept subjects across six WebP files. Operational evidence has not been supplied. | Use only approved prototypes with clear provenance and verified real imagery for trust sections. |
 
-The earlier implementation and its [performance measurements](../performance.md) are reference evidence. G1–G8 acceptance is tracked against the revised brief.
+The earlier implementation and its [performance measurements](../archive/earlier-prototype/performance.md) are reference evidence. G1–G8 acceptance is tracked against the revised brief.
 
 ## G0 proposal
 

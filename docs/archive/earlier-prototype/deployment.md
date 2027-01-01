@@ -1,6 +1,6 @@
 # Static deployment
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 Run `pnpm install --frozen-lockfile` and `pnpm build` on the supported Node and pnpm versions. Publish the contents of `dist/` to a static HTTPS host. The site uses section anchors on one page. No web server routes or secrets are required. Verify the base path with your host if publishing under a subdirectory.
 

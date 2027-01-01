@@ -18,7 +18,7 @@ Local strategy after review: continue from the existing repository. Inspect the 
 
 ## Runtime decisions
 
-- Keep the existing HTML navigation, menu, pantry, checkout and Lenis/GSAP behavior as the working foundation. The earlier scene source is preserved as reference, and the active dependency graph has no renderer entry point. Production assets comprise the HTML/storefront and supported motion chunks. P3 owns the focused photographic WebGL hero.
+- Keep the existing HTML navigation, menu, pantry, checkout and Lenis/GSAP behavior as the working foundation. The earlier procedural source is preserved under `docs/archive/earlier-prototype/source/`; the active dependency graph has no renderer entry point. Production assets comprise the HTML/storefront and supported motion chunks. P3 owns the focused photographic WebGL hero.
 - Keep the new Nordic scopes opt-in for P2 composition. Add a root recovery boundary and focusable skip destination. Domain feature errors and drawer focus continue to use existing component boundaries.
 - Validate public business configuration at startup, including optional HTTPS destinations and the addressable review-field settings. Keep all operating details pending until approved. The local review defaults omit contact and free-text fields. The existing hero and pantry images are typed generated concepts. Future verified photos need a fuller manifest and image-level clearance.
 

@@ -1,6 +1,6 @@
 # Integration guide
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 Catalog data currently comes from the validated local catalog. To introduce a CMS or REST menu provider, validate responses with the catalog schema, expose the same products and categories to the menu, and give the cart a resolver backed by the newest published products. Replace `StorageAdapter` to move persisted state. Its current methods are synchronous for browser storage. An asynchronous API needs a hydrate and save boundary around the store.
 

@@ -6,11 +6,11 @@ A responsive pre-launch website for authentic Nepali street food coming to Helsi
 
 ## Project status
 
-**P2 implementation ready for owner review.** P1 is accepted. P3 has not started. See [progress.md](progress.md), the [development plan](PLAN.md) and [decision 0003](docs/architecture/decisions/0003-p2-prelaunch.md).
+**P1 and P2 are accepted.** P2.1 baseline stabilization is in progress; P3 has not started. See [progress.md](progress.md), the [development plan](PLAN.md) and [decision 0003](docs/architecture/decisions/0003-p2-prelaunch.md).
 
 ## Product scope
 
-The live page is promotional. It includes the opening announcement, hero, signature dishes, how it works, all 13 menu items and prices, brand story, Chilly Oil, planned delivery/pickup information, FAQ and waitlist. The mobile waitlist CTA stays available on small screens.
+The live page is promotional. It includes the opening announcement, hero, signature dishes, how it works, all 13 menu items and prices, a separate Vegetarian filter for the explicitly named Veg. Momo and Veg. Fried Rice, brand story, Chilly Oil, planned delivery/pickup information, FAQ and waitlist. The mobile waitlist CTA stays available on small screens.
 
 The existing cart domain and versioned migration remain preserved in the codebase, but the menu has no active ordering controls. The waitlist validates email format in the browser. Its default adapter does not save or send the address and cannot claim registration. Reviews, packaging claims and an unapproved offer stay hidden.
 
@@ -48,7 +48,7 @@ pnpm install
 pnpm dev
 ```
 
-Run the P2 verification gate:
+Run the P2 baseline verification gate:
 
 ```bash
 pnpm typecheck
@@ -71,5 +71,6 @@ pnpm build
 | [Design tokens](docs/design/design-tokens.md) | Theme values and contrast rules |
 | [Photography configuration](docs/experience/photographic-assets.md) | Replaceable image descriptors and temporary-photo policy |
 | [P2 decision](docs/architecture/decisions/0003-p2-prelaunch.md) | Scope and architecture decisions for the pre-launch website |
+| [P2.1 decision](docs/architecture/decisions/0004-p2-baseline-stabilization.md) | Baseline, menu-selection and dormant-renderer decisions |
 
 Do not deploy, publish source, activate live email capture, accept orders or integrate payments without separate authorization.

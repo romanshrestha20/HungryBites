@@ -1,6 +1,6 @@
 # Architecture
 
-> Reference for the earlier procedural prototype. Use the [photo-first P0 package](architecture/architecture-overview.md) for revised scope and design.
+> Reference for the earlier procedural prototype. Use the [photo-first P0 package](../../architecture/architecture-overview.md) for revised scope and design.
 
 `src/app/App.tsx` composes the page and passes selection, add and checkout callbacks into features. The static React tree renders before the optional renderer loads. The lazy scene layer joins the WebGL engine and the Hungry Bites registry. The entry point imports only the fonts and global styles required by the site.
 
