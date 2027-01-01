@@ -1,5 +1,13 @@
 # Progress
 
+## HungryBites agent framework established for owner review
+
+- Added 13 focused role skills under `.agents/skills/`, adapted from the existing EmberCloud project role guidance where applicable and tailored to HungryBites' frontend, motion, photographic WebGL, performance, accessibility, and pre-launch boundaries.
+- Added selective activation, handoff, evidence, and small conventional commit workflow guidance to `AGENTS.md`; documented the framework in `README.md`, `PLAN.md`, and `CODEX_PROMPT.md`.
+- Validation: a local Python validator confirmed the exact 13 skill directories, matching names and frontmatter, required responsibilities/handoff sections, concise definitions (under 260 words each), and local links across all 17 changed guidance files. `git diff --check` passed.
+- No application tests were run. The framework does not start P3 or resolve menu filtering/animation issues; stop for owner review before applying the skills to those issues.
+- Existing unrelated source/test edits in the working tree were preserved and excluded from this framework slice.
+
 ## P2.1 baseline stabilization
 
 - Audited local history, current `main`, topic branch and GitHub state before making changes. Local `main` began at `2f6c593`; the P2 topic was at `07f6d92` and matched `origin/p2/kathmandu-prelaunch`. GitHub reports the topic branch as the default, with no remote `main`, no open pull requests and no required status checks. P2.1 preserves the existing history and prepares a local fast-forward baseline on `main`.

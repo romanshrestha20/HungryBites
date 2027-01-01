@@ -193,3 +193,39 @@ If a required check cannot run, explain the blocker and mark it unverified. Repo
 - At approval gates, stop and request a specific decision where required. Do not mark an unapproved gate as accepted.
 
 The owner may refine scope and approve exceptions explicitly. Document any approved exception with its impact and rationale.
+
+
+## 11. Agent framework and coordination
+
+Role guidance lives in [`.agents/skills/`](.agents/skills/). Activate only the smallest skill set needed for the current slice; skills add role focus and do not override this file, owner instructions, or milestone gates. Each skill identifies when to activate, its owned work, and its handoff. This file remains the single source for shared engineering rules.
+
+### Selective activation
+
+| Work | Activate |
+|---|---|
+| Cross-feature slice, role sequencing, or conflict | `technical-lead` |
+| Materially unclear user outcome or acceptance | `product-planner` |
+| Boundary, contract, data-flow, or lifecycle decision | `software-architect` |
+| New or materially changed flow/layout/interaction | `ui-ux-designer` |
+| React, TypeScript, CSS, or browser feature | `frontend-engineer` |
+| Lenis, GSAP, ScrollTrigger, or animation lifecycle | `motion-engineer` |
+| Owner-authorized P3/P4 photographic WebGL | `webgl-engineer` |
+| Measured bundle, asset, or runtime concern | `performance-engineer` |
+| Changed semantics, keyboard, contrast, motion, or access review | `accessibility-reviewer` |
+| Risk-based acceptance or regression evidence | `test-engineer` |
+| Input, persistence, external boundary, secret, or privacy review | `security-reviewer` |
+| CI, environment, packaging, release, or recovery work | `devops-engineer` |
+| Setup, scope, decision, acceptance, or handoff docs | `technical-writer` |
+
+Do not activate every role by default. A role may be omitted when its concern is unchanged and existing evidence is sufficient. Independent parallel work is allowed only when explicitly authorized and contracts/files do not conflict; otherwise use sequential handoffs. Assign one writer per shared file or contract.
+
+### Coordination and evidence
+
+1. Read this file, `PLAN.md`, `progress.md`, and only the relevant feature/decision documents; inspect Git state and preserve existing changes.
+2. Define the smallest coherent slice, acceptance evidence, owner boundary, and any dependencies before edits.
+3. Hand off concrete artifacts and findings to the next selected role. Keep product, architecture, design, implementation, review, and verification decisions distinct.
+4. Run only relevant authorized checks. Record actual commands and outcomes; label unavailable or unrun evidence as unverified.
+5. Update `progress.md` for meaningful slices. Use small conventional commits containing only the slice; never include unrelated user changes.
+6. Stop at required owner gates. In particular, P3 remains unauthorized until the owner explicitly approves it.
+
+The standard handoff names the outcome, files/artifacts, acceptance criteria addressed, checks and observed results, unresolved risks, and next step. A plan, static review, or successful build alone does not establish runtime or visual acceptance.

@@ -60,6 +60,26 @@ pnpm build
 
 `pnpm preview` serves the production output locally. The Playwright suite uses the locked Chromium version.
 
+## Agent framework
+
+Focused role instructions are in [`.agents/skills/`](.agents/skills/). Activate only the role(s) needed for the current slice; `AGENTS.md` owns shared engineering rules and the coordination workflow. Work proceeds through scoped handoffs and recorded evidence, with owner gates preserved. P3 remains stopped until separately authorized.
+
+| Role | Use when |
+|---|---|
+| technical-lead | Cross-feature coordination or handoffs |
+| product-planner | User outcome or acceptance is materially unclear |
+| software-architect | A boundary, contract, or lifecycle decision is needed |
+| ui-ux-designer | A flow or interaction needs an implementation handoff |
+| frontend-engineer | Browser UI or feature behavior changes |
+| motion-engineer | Scroll or animation behavior changes |
+| webgl-engineer | An owner-authorized P3/P4 WebGL slice begins |
+| performance-engineer | Performance is affected or a target is missed |
+| accessibility-reviewer | Changed UI needs an access review |
+| test-engineer | Independent acceptance or regression evidence is needed |
+| security-reviewer | A security or privacy boundary changes |
+| devops-engineer | CI, environment, release, or recovery changes |
+| technical-writer | Project guidance or handoff documentation changes |
+
 ## Documentation
 
 | Document | Responsibility |

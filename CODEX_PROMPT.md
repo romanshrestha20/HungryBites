@@ -49,6 +49,12 @@ Use locally supplied Unsplash/Pexels derivatives only where source, photographer
 
 The public remote was reported empty. Inspect Git state, remotes, ignores and assets. Correct the existing `origin` only to the exact supplied URL, without replacing an unrelated remote. Prepare a verified P1 checkpoint and a separate P2 feature branch if the P1 phase boundary can be represented exactly. Never force-push or publish secrets, private configuration, recovery archives or assets pending permission checks. Do not push or deploy without explicit approval.
 
+## Agent framework and coordination
+
+Use the focused skills under [`.agents/skills/`](.agents/skills/) selectively. `AGENTS.md` owns shared engineering rules, role selection, handoffs, verification evidence, progress updates, and small conventional commits. Read only the role guidance relevant to the authorized slice; keep one writer per shared file or contract and do not parallelize dependent work. Role skills do not grant additional scope or bypass owner approval.
+
+Framework setup is a separate, bounded task. Stop for owner review before using the skills to resolve the menu filtering or animation issues. Do not start P3; its separate owner authorization gate remains in force.
+
 ## Completion
 
 Reconcile `README.md`, `AGENTS.md`, `PLAN.md`, this prompt, `progress.md` and affected docs. Run typecheck, lint, unit/component tests, Playwright and production build. Verify both themes, menu accuracy, responsive layouts, waitlist prototype behavior, keyboard navigation and no email transmission. Report the GitHub baseline and any access/blocker limits accurately. Stop after P2 for owner review; P3 is not authorized.

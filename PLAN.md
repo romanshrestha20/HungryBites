@@ -244,6 +244,12 @@ These are intended responsibility areas, not a mandate to generate empty folders
 
 Define contracts at the narrowest boundary necessary. Future ordering, delivery, payment or CMS adapters may be documented as extension points but should not be implemented without need.
 
+## Agent framework and coordination workflow
+
+The project role definitions are maintained in [`.agents/skills/`](.agents/skills/); shared rules and role-selection guidance are owned by [`AGENTS.md`](AGENTS.md). Use selective activation: choose only roles needed by the slice, keep one writer per shared file/contract, and sequence dependent work with concrete handoffs. The technical lead coordinates cross-feature work but cannot change scope or accept owner gates. Follow the workflow in `AGENTS.md` for repository inspection, evidence, progress updates, and small conventional commits.
+
+Current boundary: framework setup is documentation/tooling work. It does not authorize P3 or resolve the open menu filtering and animation issues. P3 still requires a separate explicit owner decision under Gate G2.
+
 ## 5. Milestone sequence and acceptance gates
 
 Statuses: **Not started**, **In progress**, **Ready for review**, **Accepted**, **Blocked**. Every phase begins as Not started until actual work is recorded. A completed subtask does not imply owner acceptance.
