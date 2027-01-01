@@ -90,12 +90,23 @@ test('menu filtering stays synchronized and rows remain visible during rapid cha
 });
 
 test('scroll chrome and menu preview stay anchored without covering the page', async ({ page }, testInfo) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') pageErrors.push(message.text()); });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-motion-ready', 'true');
   const chrome = page.locator('[data-scroll-chrome]');
   expect(await chrome.evaluateAll((elements) => elements.every((element) => element.closest('main') === null))).toBe(true);
+  expect(await page.locator('header').evaluate((element) => {
+    let node: Element | null = element;
+    while (node) {
+      if (getComputedStyle(node).transform !== 'none') return false;
+      node = node.parentElement;
+    }
+    return true;
+  })).toBe(true);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(() => page.locator('header').evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
   await page.locator('#waitlist').scrollIntoViewIfNeeded();
@@ -107,16 +118,23 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect(page.getByText('Prototype form. It validates in your browser and does not save or send email addresses.')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-viewport.png'), animations: 'disabled' });
   await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.getByRole('button', { name: 'Use dark theme' }).click();
   await page.locator('#story').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const desktopCaptureOverride = await page.addStyleTag({ content: '[data-scroll-chrome]{position:static!important;inset:auto!important}' });
   await page.screenshot({ path: testInfo.outputPath('desktop-full.png'), fullPage: true, animations: 'disabled' });
 
   await page.getByRole('button', { name: 'Use dark theme' }).click();
   await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(waitlistCopy).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByText('Email address', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByText('Prototype form. It validates in your browser and does not save or send email addresses.')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-dark-full.png'), fullPage: true, animations: 'disabled' });
+  await desktopCaptureOverride.evaluate((element) => element.remove());
 
   await page.goto('/#menu');
   const desktopPreview = page.locator('#menu-preview');
@@ -135,13 +153,20 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect(preview).toHaveCSS('position', 'static');
   const boxes = await Promise.all([preview.boundingBox(), items.boundingBox()]);
   expect(boxes[0]!.y + boxes[0]!.height).toBeLessThan(boxes[1]!.y);
-  await page.locator('#waitlist').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(page.locator('#waitlist-title')).toBeVisible();
   const mobileDock = page.locator('[data-scroll-chrome][aria-label="Join the waitlist"]');
   await expect(mobileDock).toBeVisible();
   await expect.poll(() => mobileDock.evaluate((element) => Math.round(element.getBoundingClientRect().bottom))).toBe(844);
   await page.screenshot({ path: testInfo.outputPath('mobile-viewport.png'), animations: 'disabled' });
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.goto('/');
+  await expect(page.locator('header')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const mobileCaptureOverride = await page.addStyleTag({ content: '[data-scroll-chrome]{position:static!important;inset:auto!important}' });
   await page.screenshot({ path: testInfo.outputPath('mobile-full.png'), fullPage: true, animations: 'disabled' });
+  await mobileCaptureOverride.evaluate((element) => element.remove());
+  expect(pageErrors).toEqual([]);
 });
 
 test('failed animation imports leave downstream and menu content visible', async ({ page }) => {
