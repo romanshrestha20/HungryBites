@@ -28,6 +28,24 @@
 
 The saved-cart migration and storage behavior remain unchanged; browser coverage confirms a stored v1 bag remains untouched by the pre-launch page. All 13 products and prices, theme persistence, waitlist prototype and Modern Kathmandu 2.0 remain intact. P2.1 stops for owner review. P3 has not started.
 
+## P2.5 layout and interaction stabilization
+
+- Confirmed the sticky header, announcement strip and mobile waitlist dock are composed outside `<main>`, the only Lenis/GSAP content root. Browser checks confirm no transformed ancestor captures the header and it remains at the viewport top during scrolling. Full-page screenshot stitching can place fixed chrome at document coordinates; capture-only CSS makes stitched screenshots readable and is removed immediately after each capture. The actual viewport screenshot retains native fixed positioning.
+- Confirmed the menu preview starts aligned with the 13-row list, stays sticky at 96 px on desktop and switches to static positioning above the list on mobile. Repeated filters preserve visible rows and one selected item; signature/pantry filtered navigation and animation-import fallback remain covered by browser regression tests. Decorative transitions are limited to the featured preview and indicator, not interactive menu rows.
+- Increased the waitlist gradient scrim opacity to 0.5 so white copy clears WCAG AA over both semantic light/dark gradient endpoints. The unit test composites and checks the four endpoints used by both palettes. Browser assertions verify the headline, supporting copy, field label and notice are white in both themes.
+- “Kathmandu, at heart.” already inherits the shared section heading line-height and letter-spacing, so no heading style change was needed.
+
+| P2.5 stabilization verification | Result |
+| --- | --- |
+| `pnpm typecheck` | Passed. |
+| `pnpm lint` | Passed. |
+| `pnpm test` | Passed: 20 tests across 6 files. |
+| `pnpm test:e2e` | Passed: 21 Chromium tests, including filtering, sticky/mobile layout, both themes, reduced motion, failed motion imports, responsive widths and screenshot capture. A first run exposed a test-only screenshot override persisting across same-document navigation; the override is now removed between captures. |
+| `pnpm build` | Passed. Vite emitted existing Zod annotation-comment notices. |
+| `git diff --check` | Passed. |
+
+The requested scroll, filtering, theme, reduced-motion and fallback checks passed in Chromium. Physical-device behavior and assistive-technology review remain unverified. P2.5 stops for owner review; P3 has not started.
+
 ## P2.5 premium motion pass ready for owner review
 
 - Reused the installed Lenis and GSAP/ScrollTrigger packages through one lazy, shared motion runtime. Lenis now serves desktop and touch layouts, with ScrollTrigger synced from the GSAP ticker. Cleanup removes listeners, ticker callbacks, timelines and Lenis state. Reduced-motion mode skips the runtime and keeps static, visible content.
