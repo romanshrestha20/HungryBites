@@ -60,6 +60,85 @@ test('four street favourites lead to the menu and use only mapped photography', 
   await signatures.getByRole('link', { name: 'Explore dish' }).nth(2).click();
   await expect(menu.getByRole('heading', { name: 'Chatpate' })).toBeVisible();
   await expect(page.getByText('Options: Dry or Wet')).toBeVisible();
+  await page.getByRole('button', { name: 'Sweet & Pantry', exact: true }).click();
+  await page.locator('#pantry').scrollIntoViewIfNeeded();
+  await page.getByRole('link', { name: 'View in menu' }).click();
+  await expect(page).toHaveURL(/#menu-item-chilly-oil$/);
+  await expect(menu.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(menu.getByRole('heading', { name: 'Chilly Oil' })).toBeVisible();
+});
+
+test('menu filtering stays synchronized and rows remain visible during rapid changes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#menu');
+  const menu = page.getByRole('region', { name: 'A taste of Kathmandu' });
+  const list = menu.getByRole('list', { name: 'Menu items' });
+  for (const [filter, expected] of [
+    ['Street Crunch', 4], ['Sweet & Pantry', 2], ['Vegetarian', 2], ['Steam & Fire', 3], ['All', 13],
+    ['Choila & Sadeko', 4], ['All', 13], ['Vegetarian', 2], ['All', 13],
+  ] as const) {
+    await menu.getByRole('button', { name: filter, exact: true }).click();
+    await expect(list.getByRole('listitem')).toHaveCount(expected);
+    const state = await list.evaluate((element) => Array.from(element.querySelectorAll('li')).map((row) => {
+      const style = getComputedStyle(row);
+      return { opacity: Number(style.opacity), visibility: style.visibility, display: style.display };
+    }));
+    expect(state.every((row) => row.opacity > .95 && row.visibility === 'visible' && row.display !== 'none')).toBe(true);
+    const selected = await list.locator('button[aria-pressed="true"]').count();
+    expect(selected).toBe(1);
+  }
+});
+
+test('scroll chrome and menu preview stay anchored without covering the page', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-motion-ready', 'true');
+  const chrome = page.locator('[data-scroll-chrome]');
+  expect(await chrome.evaluateAll((elements) => elements.every((element) => element.closest('main') === null))).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.locator('header').evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(0);
+  await page.locator('#waitlist').scrollIntoViewIfNeeded();
+  const waitlistCopy = page.locator('#waitlist .description');
+  await expect(waitlistCopy).toBeVisible();
+  await expect(waitlistCopy).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByLabel('Email address')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.locator('#waitlist .notice')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await page.screenshot({ path: testInfo.outputPath('desktop-viewport.png'), animations: 'disabled' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: testInfo.outputPath('desktop-full.png'), fullPage: true, animations: 'disabled' });
+
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await page.screenshot({ path: testInfo.outputPath('desktop-dark-full.png'), fullPage: true, animations: 'disabled' });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#menu');
+  const preview = page.locator('#menu-preview');
+  const items = page.getByRole('list', { name: 'Menu items' });
+  await expect(preview).toHaveCSS('position', 'static');
+  const boxes = await Promise.all([preview.boundingBox(), items.boundingBox()]);
+  expect(boxes[0] && boxes[1] && boxes[0].y + boxes[0].height).toBeLessThan(boxes[1]!.y);
+  await page.locator('#waitlist').scrollIntoViewIfNeeded();
+  const mobileDock = page.locator('[data-scroll-chrome][aria-label="Join the waitlist"]');
+  await expect(mobileDock).toBeVisible();
+  await expect.poll(() => mobileDock.evaluate((element) => Math.round(element.getBoundingClientRect().bottom))).toBe(844);
+  await page.screenshot({ path: testInfo.outputPath('mobile-viewport.png'), animations: 'disabled' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: testInfo.outputPath('mobile-full.png'), fullPage: true, animations: 'disabled' });
+});
+
+test('failed animation imports leave downstream and menu content visible', async ({ page }) => {
+  await page.route('**/node_modules/.vite/deps/gsap.js*', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-motion-ready', 'true');
+  const content = page.locator('main :is(h1,h2,h3,p,button,a,input,label)');
+  await expect(content.first()).toBeVisible();
+  const hidden = await content.evaluateAll((elements) => elements.filter((element) => {
+    const style = getComputedStyle(element);
+    return style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < .05;
+  }).map((element) => element.textContent?.trim()));
+  expect(hidden).toEqual([]);
 });
 
 test('waitlist validates locally and clearly reports the unconfigured prototype', async ({ page }) => {
