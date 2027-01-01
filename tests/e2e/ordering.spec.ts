@@ -102,7 +102,7 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect(waitlistCopy).toBeVisible();
   await expect(waitlistCopy).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(page.getByLabel('Email address')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.locator('label[for="waitlist-email"]')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('#waitlist .notice')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-viewport.png'), animations: 'disabled' });
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -112,13 +112,23 @@ test('scroll chrome and menu preview stay anchored without covering the page', a
   await expect(page.locator('#waitlist-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.screenshot({ path: testInfo.outputPath('desktop-dark-full.png'), fullPage: true, animations: 'disabled' });
 
+  await page.goto('/#menu');
+  const desktopPreview = page.locator('#menu-preview');
+  const desktopList = page.getByRole('list', { name: 'Menu items' });
+  await expect(desktopPreview).toHaveCSS('position', 'sticky');
+  const aligned = await Promise.all([desktopPreview.boundingBox(), desktopList.boundingBox()]);
+  expect(Math.abs(aligned[0]!.y - aligned[1]!.y)).toBeLessThanOrEqual(1);
+  await desktopPreview.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  await page.mouse.wheel(0, 240);
+  await expect.poll(async () => Math.round(await desktopPreview.evaluate((element) => element.getBoundingClientRect().top))).toBe(96);
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#menu');
   const preview = page.locator('#menu-preview');
   const items = page.getByRole('list', { name: 'Menu items' });
   await expect(preview).toHaveCSS('position', 'static');
   const boxes = await Promise.all([preview.boundingBox(), items.boundingBox()]);
-  expect(boxes[0] && boxes[1] && boxes[0].y + boxes[0].height).toBeLessThan(boxes[1]!.y);
+  expect(boxes[0]!.y + boxes[0]!.height).toBeLessThan(boxes[1]!.y);
   await page.locator('#waitlist').scrollIntoViewIfNeeded();
   const mobileDock = page.locator('[data-scroll-chrome][aria-label="Join the waitlist"]');
   await expect(mobileDock).toBeVisible();
